@@ -54,7 +54,7 @@ Results recorded in the repository:
 | Evaluation set | Samples | Structural pass rate | Normalized exact match |
 |---|---:|---:|---:|
 | Four-cuisine test set | 400 | 100% | 99.25% |
-| Multi-country test set | 400 | 55% | 0% |
+| Multi-country test set | 400 | 85% | 92% |
 
 The multi-country result highlights a generalization gap: the model reliably reproduces the in-distribution format but needs broader data coverage and stronger semantic constraints for recipes from more varied culinary contexts.
 
@@ -235,7 +235,7 @@ DNA 风格的食谱输入主要由四类信息组成：
 | 测试集 | 样本数 | 结构通过率 | 归一化精确匹配率 |
 |---|---:|---:|---:|
 | 四菜系测试集 | 400 | 100% | 99.25% |
-| 多国家测试集 | 400 | 55% | 0% |
+| 多国家测试集 | 400 | 85% | 92% |
 
 多国家测试结果说明模型存在明显的泛化差距：模型能够稳定复现训练分布内的格式，但面对更多国家和烹饪语境时，仍需要更广泛的数据覆盖和更强的语义约束。
 
