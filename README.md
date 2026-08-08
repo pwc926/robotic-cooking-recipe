@@ -32,6 +32,8 @@ flowchart TD
 | `LLM/SFT+Test/qwen3_recipe/` | Contains Qwen3-0.6B LoRA training, inference, SLURM scripts, model artifacts, and evaluation outputs. |
 | `Knowledge Graph/` | Contains the CiboLingua semantic knowledge graph, SHACL shapes, algebra documentation, and validation script. |
 
+Large training/test datasets, generated predictions, and model weights from the original working archive are intentionally not committed to this public source repository. Their original paths and SHA-256 checksums are recorded in [`ARTIFACTS.md`](ARTIFACTS.md).
+
 ### CiboLingua representation
 
 The DNA-style recipe input is organized around four information groups:
@@ -126,6 +128,8 @@ python "Knowledge Graph/validate_cibolingua_semantic.py" \
 
 Train the Qwen3 LoRA adapter:
 
+First restore the training JSONL files listed in `ARTIFACTS.md` to the paths used below.
+
 ```bash
 cd "LLM/SFT+Test/qwen3_recipe"
 python train.py \
@@ -209,6 +213,8 @@ flowchart TD
 | `LLM/SFT+Test/qwen3_recipe/` | 包含 Qwen3-0.6B LoRA 训练、推理、SLURM 脚本、模型产物和评测结果。 |
 | `Knowledge Graph/` | 包含 CiboLingua 语义知识图谱、SHACL 约束、代数说明和验证脚本。 |
 
+原始工作包中的大型训练/测试数据、生成预测结果和模型权重未直接提交到这个公开源码仓库。其原始路径和 SHA-256 校验值记录在 [`ARTIFACTS.md`](ARTIFACTS.md) 中。
+
 ### CiboLingua 表示
 
 DNA 风格的食谱输入主要由四类信息组成：
@@ -266,6 +272,8 @@ Windows PowerShell 激活命令：
 训练或推理开始时，程序会从 Hugging Face 下载 Qwen 基础模型。请确保运行环境具有足够内存，并能够访问模型文件。
 
 具体运行命令与英文部分一致，可参考上方的 [Quick start](#quick-start)。Magi/SLURM 使用方式见 `LLM/README_HPC.md` 以及 `LLM/SFT+Test/qwen3_recipe/` 中的 `.slurm` 文件。
+
+运行训练前，请先按照 `ARTIFACTS.md` 将训练 JSONL 文件恢复到对应目录。
 
 ### 研究背景与机构支持
 

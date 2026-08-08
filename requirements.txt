@@ -1,0 +1,8 @@
+accelerate
+datasets
+openpyxl
+peft
+rdflib
+safetensors
+torch
+transformers

@@ -1,0 +1,4679 @@
+@prefix cibo: <http://example.org/cibolingua#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Although the KG is written in compact Turtle syntax, it is still RDF triple-based.
+
+# Turtle uses:
+# a  = rdf:type
+# ;  = same subject, new predicate
+# ,  = same subject and predicate, multiple objects
+
+# Therefore, the compact CS009 profile is equivalent to a set of RDF triples:
+# CS009 → TARGET_REQUIREMENT → IngredientContainer
+# CS009 → PHYS_ALLOWED → Solid
+# CS009 → TOOL_ALLOWED → CrusherTool
+# CS009 → AFFECT_IP → height_mm
+
+cibo:ACTION_VALIDATE a cibo:ValidationPredicate .
+
+cibo:AFFECT_SCHEMA_VALIDATE a cibo:ValidationPredicate .
+
+cibo:Action a owl:Class .
+
+cibo:AlgebraicFunction a owl:Class .
+
+cibo:CHAIN_CONT a cibo:ValidationPredicate .
+
+cibo:CHAIN_ING a cibo:ValidationPredicate .
+
+cibo:CHAIN_VALIDATE a cibo:ValidationPredicate .
+
+cibo:COAT_THICKNESS a cibo:FunctionSymbol .
+
+cibo:CONT_ALLOWED a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:ContainerAllowedValue .
+
+cibo:CONT_VALIDATE a cibo:ValidationPredicate .
+
+cibo:CS_ID a owl:DatatypeProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range xsd:string .
+
+cibo:CiboLinguaKG a owl:Ontology .
+
+cibo:CookingSkillTransitionAssignment a cibo:GrammarRule .
+
+cibo:EQUIVALENT a cibo:Operator .
+
+cibo:EXTRUDED_DIAMETER a cibo:FunctionSymbol .
+
+cibo:EXTRUDED_LENGTH a cibo:FunctionSymbol .
+
+cibo:EXTRUDED_VOLUME a cibo:FunctionSymbol .
+
+cibo:ExecutionPlanExample a cibo:ExecutionPlan .
+
+cibo:FRACTURE_OPENING a cibo:FunctionSymbol .
+
+cibo:FUNCTION_CALL a cibo:Operator .
+
+cibo:GREATER_THAN a cibo:Operator .
+
+cibo:HV_ALLOWED a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:HumanCookingVerb .
+
+cibo:INVARIANT a owl:DatatypeProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range xsd:string .
+
+cibo:IngredientInstance a owl:Class .
+
+cibo:L1_L2_FunctionalGrammar a cibo:GrammarRule .
+
+cibo:LESS_THAN a cibo:Operator .
+
+cibo:NutritionProperty a owl:Class .
+
+cibo:Object a owl:Class .
+
+cibo:OutputChainingAlgebra a cibo:GrammarRule .
+
+cibo:PARAM_VALIDATE a cibo:ValidationPredicate .
+
+cibo:PHYS_ALLOWED a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:PhysicalCategory .
+
+cibo:PHYS_VALIDATE a cibo:ValidationPredicate .
+
+cibo:ParameterReference a owl:Class .
+
+cibo:Property a owl:Class .
+
+cibo:PropertyReference a owl:Class .
+
+cibo:REQUIRED_PARAM a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:Parameter .
+
+cibo:SUBSET_OF a cibo:Operator .
+
+cibo:TARGET_REQUIREMENT a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:TargetRequirement .
+
+cibo:TARGET_VALIDATE a cibo:ValidationPredicate ;
+    cibo:hasTargetValidationCase cibo:TargetValidate_ContainerOnly,
+        cibo:TargetValidate_IngredientContainer,
+        cibo:TargetValidate_IngredientOnly .
+
+cibo:TOOL_ALLOWED a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:ToolAllowedValue .
+
+cibo:TOOL_VALIDATE a cibo:ValidationPredicate .
+
+cibo:USES_SAME_CONTAINER a cibo:ValidationPredicate .
+
+cibo:USES_SAME_MATERIAL a cibo:ValidationPredicate .
+
+cibo:VALID_FUNCTIONAL_PLAN a cibo:ValidationPredicate .
+
+cibo:VERB_VALIDATE a cibo:ValidationPredicate .
+
+cibo:Value a owl:Class .
+
+cibo:allowedLexicalValue a owl:DatatypeProperty ;
+    rdfs:domain cibo:EnumDomain ;
+    rdfs:range xsd:string .
+
+cibo:assignmentKind a owl:DatatypeProperty ;
+    rdfs:domain cibo:PropertyAssignment ;
+    rdfs:range xsd:string .
+
+cibo:assignsContainerProperty a owl:ObjectProperty ;
+    rdfs:domain cibo:ContainerPropertyAssignment ;
+    rdfs:range cibo:ContainerOutputProperty .
+
+cibo:assignsIngredientProperty a owl:ObjectProperty ;
+    rdfs:domain cibo:IngredientPropertyAssignment ;
+    rdfs:range cibo:IngredientOutputProperty .
+
+cibo:atomRole a owl:DatatypeProperty ;
+    rdfs:domain cibo:ConstraintAtom ;
+    rdfs:range xsd:string .
+
+cibo:belongsToSkill a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:CookingSkillProfile .
+
+cibo:containerInputRequirement a owl:ObjectProperty ;
+    rdfs:domain cibo:TargetValidationCase ;
+    rdfs:range cibo:InputPresenceState .
+
+cibo:domainPattern a owl:DatatypeProperty ;
+    rdfs:domain cibo:ParameterDomain ;
+    rdfs:range xsd:string .
+
+cibo:hasConstraintAtom a owl:ObjectProperty ;
+    rdfs:domain cibo:InvariantExpression ;
+    rdfs:range cibo:ConstraintAtom .
+
+cibo:hasInvariantExpression a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:InvariantExpression .
+
+cibo:hasOperator a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:Operator .
+
+cibo:hasOutputRuleExpression a owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:OutputRuleExpression .
+
+cibo:hasPropertyAssignment a owl:ObjectProperty ;
+    rdfs:domain cibo:OutputRuleExpression ;
+    rdfs:range cibo:PropertyAssignment .
+
+cibo:hasTargetValidationCase a owl:ObjectProperty ;
+    rdfs:domain cibo:ValidationPredicate ;
+    rdfs:range cibo:TargetValidationCase .
+
+cibo:ingredientInputRequirement a owl:ObjectProperty ;
+    rdfs:domain cibo:TargetValidationCase ;
+    rdfs:range cibo:InputPresenceState .
+
+cibo:maxInclusive a owl:DatatypeProperty ;
+    rdfs:domain cibo:NumericDomain ;
+    rdfs:range xsd:decimal .
+
+cibo:minInclusive a owl:DatatypeProperty ;
+    rdfs:domain cibo:NumericDomain ;
+    rdfs:range xsd:decimal .
+
+cibo:sourceContainerProperty a owl:ObjectProperty ;
+    rdfs:domain cibo:PropertyAssignment ;
+    rdfs:range cibo:ContainerOutputProperty .
+
+cibo:sourceFunctionSymbol a owl:ObjectProperty ;
+    rdfs:domain cibo:PropertyAssignment ;
+    rdfs:range cibo:FunctionSymbol .
+
+cibo:sourceIngredientProperty a owl:ObjectProperty ;
+    rdfs:domain cibo:PropertyAssignment ;
+    rdfs:range cibo:IngredientOutputProperty .
+
+cibo:sourceObjectVariable a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:ObjectVariable .
+
+cibo:sourceParameter a owl:ObjectProperty ;
+    rdfs:domain cibo:PropertyAssignment ;
+    rdfs:range cibo:Parameter .
+
+cibo:targetObjectVariable a owl:ObjectProperty ;
+    rdfs:domain cibo:PropertyAssignment ;
+    rdfs:range cibo:ObjectVariable .
+
+cibo:targetRequirementCase a owl:ObjectProperty ;
+    rdfs:domain cibo:TargetValidationCase ;
+    rdfs:range cibo:TargetRequirement .
+
+cibo:unitSymbol a owl:DatatypeProperty ;
+    rdfs:domain cibo:NumericDomain ;
+    rdfs:range xsd:string .
+
+cibo:usesContainerProperty a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:ContainerOutputProperty .
+
+cibo:usesFunctionSymbol a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:FunctionSymbol .
+
+cibo:usesIngredientProperty a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:IngredientOutputProperty .
+
+cibo:usesObjectVariable a owl:ObjectProperty ;
+    rdfs:domain cibo:TargetValidationCase ;
+    rdfs:range cibo:ObjectVariable .
+
+cibo:usesParameter a owl:ObjectProperty ;
+    rdfs:domain _:N20534effc930443ab45c00ce69b9cd65 ;
+    rdfs:range cibo:Parameter .
+
+cibo:CS001_ContainerAssignment_container_contents_mass_g_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_mass_g ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:hasOperator cibo:PLUS ;
+    cibo:sourceContainerProperty cibo:container_contents_mass_g ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_mass_g ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesParameter cibo:payload_mass_g .
+
+cibo:CS001_ContainerAssignment_container_contents_volume_ml_06 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_volume_ml ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:hasOperator cibo:PLUS ;
+    cibo:sourceContainerProperty cibo:container_contents_volume_ml ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS001_IngredientAssignment_mass_g_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_mass_g ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:payload_mass_g .
+
+cibo:CS001_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS001_IngredientAssignment_position_cm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:position_cm ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:sourceFunctionSymbol cibo:DEST_POS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:DEST_POS .
+
+cibo:CS001_IngredientAssignment_volume_ml_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS001_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS001_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g ;
+    cibo:usesParameter cibo:payload_mass_g .
+
+cibo:CS001_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL,
+        cibo:MEMBER_OF,
+        cibo:OR ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS001_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:hasConstraintAtom cibo:CS001_InvariantAtom_01,
+        cibo:CS001_InvariantAtom_02,
+        cibo:CS001_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL,
+        cibo:MEMBER_OF,
+        cibo:OR ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_mass_g,
+        cibo:payload_volume_ml .
+
+cibo:CS001_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS001 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:hasPropertyAssignment cibo:CS001_ContainerAssignment_container_contents_mass_g_05,
+        cibo:CS001_ContainerAssignment_container_contents_volume_ml_06,
+        cibo:CS001_IngredientAssignment_mass_g_02,
+        cibo:CS001_IngredientAssignment_physical_form_04,
+        cibo:CS001_IngredientAssignment_position_cm_01,
+        cibo:CS001_IngredientAssignment_volume_ml_03 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:CS001,
+        cibo:DEST_POS,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:physical_form,
+        cibo:position_cm,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_mass_g,
+        cibo:payload_volume_ml .
+
+cibo:CS002_ContainerAssignment_container_contents_mass_g_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_mass_g ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:MINUS ;
+    cibo:sourceContainerProperty cibo:container_contents_mass_g ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_mass_g ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesParameter cibo:payload_mass_g .
+
+cibo:CS002_ContainerAssignment_container_contents_volume_ml_06 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_volume_ml ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:MINUS ;
+    cibo:sourceContainerProperty cibo:container_contents_volume_ml ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS002_IngredientAssignment_mass_g_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_mass_g ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:payload_mass_g .
+
+cibo:CS002_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS002_IngredientAssignment_position_cm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:position_cm ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:sourceFunctionSymbol cibo:OUTSIDE ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:OUTSIDE .
+
+cibo:CS002_IngredientAssignment_volume_ml_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS002_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS002_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:DOM_THETA_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:VAL ;
+    cibo:usesParameter cibo:payload_mass_g .
+
+cibo:CS002_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL,
+        cibo:MEMBER_OF,
+        cibo:OR ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:DOM_THETA_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:VAL ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS002_InvariantAtom_04 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS002_InvariantAtom_05 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml .
+
+cibo:CS002_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasConstraintAtom cibo:CS002_InvariantAtom_01,
+        cibo:CS002_InvariantAtom_02,
+        cibo:CS002_InvariantAtom_03,
+        cibo:CS002_InvariantAtom_04,
+        cibo:CS002_InvariantAtom_05 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:LESS_OR_EQUAL,
+        cibo:MEMBER_OF,
+        cibo:OR,
+        cibo:PLUS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:DOM_THETA_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_mass_g,
+        cibo:payload_volume_ml .
+
+cibo:CS002_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS002 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:MINUS ;
+    cibo:hasPropertyAssignment cibo:CS002_ContainerAssignment_container_contents_mass_g_05,
+        cibo:CS002_ContainerAssignment_container_contents_volume_ml_06,
+        cibo:CS002_IngredientAssignment_mass_g_02,
+        cibo:CS002_IngredientAssignment_physical_form_04,
+        cibo:CS002_IngredientAssignment_position_cm_01,
+        cibo:CS002_IngredientAssignment_volume_ml_03 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:CS002,
+        cibo:OUTPUT_RULE,
+        cibo:OUTSIDE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:physical_form,
+        cibo:position_cm,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_mass_g,
+        cibo:payload_volume_ml .
+
+cibo:CS003_ContainerAssignment_container_temperature_C_08 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_temperature_C ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:target_temperature_C ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesParameter cibo:target_temperature_C .
+
+cibo:CS003_ContainerAssignment_lid_gap_cm_09 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:lid_gap_cm ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:lid_gap_cm ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:lid_gap_cm ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS003_IngredientAssignment_color_L_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:color_L ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceFunctionSymbol cibo:THERM_COLOR_L ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:THERM_COLOR_L .
+
+cibo:CS003_IngredientAssignment_color_a_05 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:color_a ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceFunctionSymbol cibo:THERM_COLOR_A ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:THERM_COLOR_A .
+
+cibo:CS003_IngredientAssignment_color_b_06 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:color_b ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceFunctionSymbol cibo:THERM_COLOR_B ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:THERM_COLOR_B .
+
+cibo:CS003_IngredientAssignment_mass_g_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceFunctionSymbol cibo:THERM_MASS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:THERM_MASS .
+
+cibo:CS003_IngredientAssignment_physical_form_07 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceFunctionSymbol cibo:THERM_FORM ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:THERM_FORM .
+
+cibo:CS003_IngredientAssignment_temperature_C_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:temperature_C ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:target_temperature_C ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:target_temperature_C .
+
+cibo:CS003_IngredientAssignment_volume_ml_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceFunctionSymbol cibo:THERM_VOLUME ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:THERM_VOLUME .
+
+cibo:CS003_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS003_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:hasOperator cibo:AND,
+        cibo:NOT_MEMBER_OF ;
+    cibo:usesFunctionSymbol cibo:PARAM_SCHEMA .
+
+cibo:CS003_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:hasConstraintAtom cibo:CS003_InvariantAtom_01,
+        cibo:CS003_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:NOT_MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:PARAM_SCHEMA .
+
+cibo:CS003_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS003 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS003_ContainerAssignment_container_temperature_C_08,
+        cibo:CS003_ContainerAssignment_lid_gap_cm_09,
+        cibo:CS003_IngredientAssignment_color_L_04,
+        cibo:CS003_IngredientAssignment_color_a_05,
+        cibo:CS003_IngredientAssignment_color_b_06,
+        cibo:CS003_IngredientAssignment_mass_g_02,
+        cibo:CS003_IngredientAssignment_physical_form_07,
+        cibo:CS003_IngredientAssignment_temperature_C_01,
+        cibo:CS003_IngredientAssignment_volume_ml_03 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_temperature_C,
+        cibo:lid_gap_cm ;
+    cibo:usesFunctionSymbol cibo:CS003,
+        cibo:OUTPUT_RULE,
+        cibo:THERM_COLOR_A,
+        cibo:THERM_COLOR_B,
+        cibo:THERM_COLOR_L,
+        cibo:THERM_FORM,
+        cibo:THERM_MASS,
+        cibo:THERM_VOLUME,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:color_L,
+        cibo:color_a,
+        cibo:color_b,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:temperature_C,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:lid_gap_cm,
+        cibo:target_temperature_C .
+
+cibo:CS004_ContainerAssignment_container_temperature_C_06 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_temperature_C ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceFunctionSymbol cibo:CASE ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:target_temperature_C ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:CASE ;
+    cibo:usesParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:target_temperature_C .
+
+cibo:CS004_ContainerAssignment_lid_gap_cm_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:lid_gap_cm ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:lid_gap_cm ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:lid_gap_cm ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS004_IngredientAssignment_mass_g_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:sourceFunctionSymbol cibo:HOLD_MASS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:HOLD_MASS .
+
+cibo:CS004_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS004_IngredientAssignment_temperature_C_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:temperature_C ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceFunctionSymbol cibo:CASE ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:target_temperature_C ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CASE ;
+    cibo:usesParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:target_temperature_C .
+
+cibo:CS004_IngredientAssignment_volume_ml_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:sourceFunctionSymbol cibo:HOLD_VOLUME ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:HOLD_VOLUME .
+
+cibo:CS004_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS004_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:IMPLIES,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM ;
+    cibo:usesParameter cibo:control_mode,
+        cibo:target_temperature_C .
+
+cibo:CS004_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:IMPLIES,
+        cibo:MEMBER_OF,
+        cibo:OR ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM ;
+    cibo:usesParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:environment_type .
+
+cibo:CS004_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:hasConstraintAtom cibo:CS004_InvariantAtom_01,
+        cibo:CS004_InvariantAtom_02,
+        cibo:CS004_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:IMPLIES,
+        cibo:MEMBER_OF,
+        cibo:OR ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM,
+        cibo:PARAM_DOMAIN_VALIDATE ;
+    cibo:usesParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:environment_type,
+        cibo:target_temperature_C .
+
+cibo:CS004_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS004 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS004_ContainerAssignment_container_temperature_C_06,
+        cibo:CS004_ContainerAssignment_lid_gap_cm_05,
+        cibo:CS004_IngredientAssignment_mass_g_02,
+        cibo:CS004_IngredientAssignment_physical_form_04,
+        cibo:CS004_IngredientAssignment_temperature_C_01,
+        cibo:CS004_IngredientAssignment_volume_ml_03 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_temperature_C,
+        cibo:lid_gap_cm ;
+    cibo:usesFunctionSymbol cibo:CASE,
+        cibo:CS004,
+        cibo:HOLD_MASS,
+        cibo:HOLD_VOLUME,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:physical_form,
+        cibo:temperature_C,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:lid_gap_cm,
+        cibo:target_temperature_C .
+
+cibo:CS005_ContainerAssignment_container_contents_mass_g_09 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_mass_g ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS005_ContainerAssignment_container_contents_volume_ml_10 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_volume_ml ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:volume_ml ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml .
+
+cibo:CS005_IngredientAssignment_color_L_06 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:color_L ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:MIX_COLOR_L ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:MIX_COLOR_L .
+
+cibo:CS005_IngredientAssignment_color_a_07 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:color_a ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:MIX_COLOR_A ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:MIX_COLOR_A .
+
+cibo:CS005_IngredientAssignment_color_b_08 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:color_b ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:MIX_COLOR_B ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:MIX_COLOR_B .
+
+cibo:CS005_IngredientAssignment_height_mm_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:height_mm ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:MIX_HEIGHT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:MIX_HEIGHT .
+
+cibo:CS005_IngredientAssignment_mass_g_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:SUM_VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SUM_VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS005_IngredientAssignment_physical_form_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:targetObjectVariable cibo:OUT_ING_J .
+
+cibo:CS005_IngredientAssignment_piece_count_05 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:piece_count ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:MIX_PIECE_COUNT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:MIX_PIECE_COUNT .
+
+cibo:CS005_IngredientAssignment_volume_ml_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceFunctionSymbol cibo:SUM_VAL ;
+    cibo:sourceIngredientProperty cibo:volume_ml ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SUM_VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml .
+
+cibo:CS005_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS005_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SUM_VAL,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS005_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SUM_VAL,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml .
+
+cibo:CS005_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:hasConstraintAtom cibo:CS005_InvariantAtom_01,
+        cibo:CS005_InvariantAtom_02,
+        cibo:CS005_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:SUM_VAL,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:volume_ml .
+
+cibo:CS005_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS005 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS005_ContainerAssignment_container_contents_mass_g_09,
+        cibo:CS005_ContainerAssignment_container_contents_volume_ml_10,
+        cibo:CS005_IngredientAssignment_color_L_06,
+        cibo:CS005_IngredientAssignment_color_a_07,
+        cibo:CS005_IngredientAssignment_color_b_08,
+        cibo:CS005_IngredientAssignment_height_mm_04,
+        cibo:CS005_IngredientAssignment_mass_g_03,
+        cibo:CS005_IngredientAssignment_physical_form_01,
+        cibo:CS005_IngredientAssignment_piece_count_05,
+        cibo:CS005_IngredientAssignment_volume_ml_02 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:CS005,
+        cibo:MIX_COLOR_A,
+        cibo:MIX_COLOR_B,
+        cibo:MIX_COLOR_L,
+        cibo:MIX_HEIGHT,
+        cibo:MIX_PIECE_COUNT,
+        cibo:OUTPUT_RULE,
+        cibo:SUM_VAL,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:color_L,
+        cibo:color_a,
+        cibo:color_b,
+        cibo:height_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:volume_ml .
+
+cibo:CS006_IngredientAssignment_height_mm_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:height_mm ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:contact_depth_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:contact_depth_mm .
+
+cibo:CS006_IngredientAssignment_length_mm_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:length_mm ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:path_spacing_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:path_spacing_mm .
+
+cibo:CS006_IngredientAssignment_mass_g_05 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS006_IngredientAssignment_physical_form_06 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceFunctionSymbol cibo:CUT_FORM ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CUT_FORM .
+
+cibo:CS006_IngredientAssignment_piece_count_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:piece_count ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceFunctionSymbol cibo:CUT_COUNT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:path_spacing_mm,
+        cibo:repetition_count ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CUT_COUNT ;
+    cibo:usesParameter cibo:path_spacing_mm,
+        cibo:repetition_count .
+
+cibo:CS006_IngredientAssignment_width_mm_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:width_mm ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:path_spacing_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:path_spacing_mm .
+
+cibo:CS006_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS006_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:length_mm ;
+    cibo:usesParameter cibo:path_spacing_mm .
+
+cibo:CS006_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:width_mm ;
+    cibo:usesParameter cibo:path_spacing_mm .
+
+cibo:CS006_InvariantAtom_04 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm ;
+    cibo:usesParameter cibo:contact_depth_mm .
+
+cibo:CS006_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:hasConstraintAtom cibo:CS006_InvariantAtom_01,
+        cibo:CS006_InvariantAtom_02,
+        cibo:CS006_InvariantAtom_03,
+        cibo:CS006_InvariantAtom_04 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm,
+        cibo:length_mm,
+        cibo:width_mm ;
+    cibo:usesParameter cibo:contact_depth_mm,
+        cibo:path_spacing_mm .
+
+cibo:CS006_ObjectIdentityAssignment_07 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS006_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS006 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS006_IngredientAssignment_height_mm_04,
+        cibo:CS006_IngredientAssignment_length_mm_02,
+        cibo:CS006_IngredientAssignment_mass_g_05,
+        cibo:CS006_IngredientAssignment_physical_form_06,
+        cibo:CS006_IngredientAssignment_piece_count_01,
+        cibo:CS006_IngredientAssignment_width_mm_03,
+        cibo:CS006_ObjectIdentityAssignment_07 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CS006,
+        cibo:CUT_COUNT,
+        cibo:CUT_FORM,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm,
+        cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:width_mm ;
+    cibo:usesParameter cibo:contact_depth_mm,
+        cibo:path_spacing_mm,
+        cibo:repetition_count .
+
+cibo:CS007_IngredientAssignment_mass_g_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:hasOperator cibo:MINUS ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g .
+
+cibo:CS007_IngredientAssignment_peeled_area_cm2_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:peeled_area_cm2 ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:sourceFunctionSymbol cibo:PEEL_AREA ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:PEEL_AREA .
+
+cibo:CS007_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS007_IngredientAssignment_surface_removed_mass_g_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:surface_removed_mass_g ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:sourceFunctionSymbol cibo:PEEL_REMOVED_MASS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:PEEL_REMOVED_MASS .
+
+cibo:CS007_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS007_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g .
+
+cibo:CS007_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:hasConstraintAtom cibo:CS007_InvariantAtom_01,
+        cibo:CS007_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g .
+
+cibo:CS007_ObjectIdentityAssignment_05 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS007_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS007 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:MINUS ;
+    cibo:hasPropertyAssignment cibo:CS007_IngredientAssignment_mass_g_03,
+        cibo:CS007_IngredientAssignment_peeled_area_cm2_02,
+        cibo:CS007_IngredientAssignment_physical_form_04,
+        cibo:CS007_IngredientAssignment_surface_removed_mass_g_01,
+        cibo:CS007_ObjectIdentityAssignment_05 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CS007,
+        cibo:OUTPUT_RULE,
+        cibo:PEEL_AREA,
+        cibo:PEEL_REMOVED_MASS,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:peeled_area_cm2,
+        cibo:physical_form,
+        cibo:surface_removed_mass_g .
+
+cibo:CS008_IngredientAssignment_length_mm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:length_mm ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:sourceFunctionSymbol cibo:GRATE_LENGTH ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:GRATE_LENGTH ;
+    cibo:usesParameter cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm .
+
+cibo:CS008_IngredientAssignment_mass_g_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:sourceFunctionSymbol cibo:GRATED_MASS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:GRATED_MASS .
+
+cibo:CS008_IngredientAssignment_physical_form_05 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:targetObjectVariable cibo:OUT_ING_J .
+
+cibo:CS008_IngredientAssignment_piece_count_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:piece_count ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:sourceFunctionSymbol cibo:GRATED_COUNT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:GRATED_COUNT .
+
+cibo:CS008_IngredientAssignment_width_mm_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:width_mm ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:outlet_diameter_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:outlet_diameter_mm .
+
+cibo:CS008_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS008_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS008_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:width_mm ;
+    cibo:usesParameter cibo:outlet_diameter_mm .
+
+cibo:CS008_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:hasConstraintAtom cibo:CS008_InvariantAtom_01,
+        cibo:CS008_InvariantAtom_02,
+        cibo:CS008_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:width_mm ;
+    cibo:usesParameter cibo:outlet_diameter_mm .
+
+cibo:CS008_ObjectIdentityAssignment_06 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS008_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS008 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS008_IngredientAssignment_length_mm_01,
+        cibo:CS008_IngredientAssignment_mass_g_03,
+        cibo:CS008_IngredientAssignment_physical_form_05,
+        cibo:CS008_IngredientAssignment_piece_count_04,
+        cibo:CS008_IngredientAssignment_width_mm_02,
+        cibo:CS008_ObjectIdentityAssignment_06 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CS008,
+        cibo:GRATED_COUNT,
+        cibo:GRATED_MASS,
+        cibo:GRATE_LENGTH,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:width_mm ;
+    cibo:usesParameter cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm .
+
+cibo:CS009_IngredientAssignment_height_mm_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:height_mm ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceFunctionSymbol cibo:CRUSH_HEIGHT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CRUSH_HEIGHT .
+
+cibo:CS009_IngredientAssignment_length_mm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:length_mm ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceFunctionSymbol cibo:CRUSH_LENGTH ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CRUSH_LENGTH .
+
+cibo:CS009_IngredientAssignment_mass_g_05 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS009_IngredientAssignment_physical_form_06 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceFunctionSymbol cibo:CRUSH_FORM ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CRUSH_FORM .
+
+cibo:CS009_IngredientAssignment_piece_count_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:piece_count ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceFunctionSymbol cibo:CRUSH_COUNT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CRUSH_COUNT .
+
+cibo:CS009_IngredientAssignment_width_mm_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:width_mm ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceFunctionSymbol cibo:CRUSH_WIDTH ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:CRUSH_WIDTH .
+
+cibo:CS009_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS009_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS009_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm .
+
+cibo:CS009_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:hasConstraintAtom cibo:CS009_InvariantAtom_01,
+        cibo:CS009_InvariantAtom_02,
+        cibo:CS009_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm,
+        cibo:mass_g .
+
+cibo:CS009_ObjectIdentityAssignment_07 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS009_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS009 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS009_IngredientAssignment_height_mm_03,
+        cibo:CS009_IngredientAssignment_length_mm_01,
+        cibo:CS009_IngredientAssignment_mass_g_05,
+        cibo:CS009_IngredientAssignment_physical_form_06,
+        cibo:CS009_IngredientAssignment_piece_count_04,
+        cibo:CS009_IngredientAssignment_width_mm_02,
+        cibo:CS009_ObjectIdentityAssignment_07 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CRUSH_COUNT,
+        cibo:CRUSH_FORM,
+        cibo:CRUSH_HEIGHT,
+        cibo:CRUSH_LENGTH,
+        cibo:CRUSH_WIDTH,
+        cibo:CS009,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm,
+        cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:width_mm .
+
+cibo:CS010_ContainerAssignment_container_contents_mass_g_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_mass_g ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS010_IngredientAssignment_area_cm2_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:area_cm2 ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:sourceFunctionSymbol cibo:KNEAD_AREA ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:KNEAD_AREA .
+
+cibo:CS010_IngredientAssignment_height_mm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:height_mm ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:sourceFunctionSymbol cibo:KNEAD_HEIGHT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:KNEAD_HEIGHT .
+
+cibo:CS010_IngredientAssignment_mass_g_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS010_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:targetObjectVariable cibo:OUT_ING_J .
+
+cibo:CS010_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS010_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS010_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:hasConstraintAtom cibo:CS010_InvariantAtom_01,
+        cibo:CS010_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS010_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS010 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS010_ContainerAssignment_container_contents_mass_g_05,
+        cibo:CS010_IngredientAssignment_area_cm2_02,
+        cibo:CS010_IngredientAssignment_height_mm_01,
+        cibo:CS010_IngredientAssignment_mass_g_03,
+        cibo:CS010_IngredientAssignment_physical_form_04 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:CS010,
+        cibo:KNEAD_AREA,
+        cibo:KNEAD_HEIGHT,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:area_cm2,
+        cibo:height_mm,
+        cibo:mass_g,
+        cibo:physical_form .
+
+cibo:CS011_IngredientAssignment_area_cm2_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:area_cm2 ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:length_mm,
+        cibo:width_mm ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:length_mm,
+        cibo:width_mm .
+
+cibo:CS011_IngredientAssignment_height_mm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:height_mm ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:contact_depth_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:contact_depth_mm .
+
+cibo:CS011_IngredientAssignment_length_mm_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:length_mm ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceFunctionSymbol cibo:ROLL_LENGTH ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:ROLL_LENGTH .
+
+cibo:CS011_IngredientAssignment_mass_g_05 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS011_IngredientAssignment_physical_form_06 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS011_IngredientAssignment_width_mm_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:width_mm ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceFunctionSymbol cibo:ROLL_WIDTH ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:ROLL_WIDTH .
+
+cibo:CS011_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS011_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS011_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm .
+
+cibo:CS011_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:hasConstraintAtom cibo:CS011_InvariantAtom_01,
+        cibo:CS011_InvariantAtom_02,
+        cibo:CS011_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:height_mm,
+        cibo:mass_g .
+
+cibo:CS011_ObjectIdentityAssignment_07 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS011_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS011 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS011_IngredientAssignment_area_cm2_04,
+        cibo:CS011_IngredientAssignment_height_mm_01,
+        cibo:CS011_IngredientAssignment_length_mm_02,
+        cibo:CS011_IngredientAssignment_mass_g_05,
+        cibo:CS011_IngredientAssignment_physical_form_06,
+        cibo:CS011_IngredientAssignment_width_mm_03,
+        cibo:CS011_ObjectIdentityAssignment_07 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CS011,
+        cibo:OUTPUT_RULE,
+        cibo:ROLL_LENGTH,
+        cibo:ROLL_WIDTH,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:area_cm2,
+        cibo:height_mm,
+        cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:width_mm ;
+    cibo:usesParameter cibo:contact_depth_mm .
+
+cibo:CS012_ContainerAssignment_container_contents_mass_g_04 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_mass_g ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:sourceFunctionSymbol cibo:REMAINING_MASS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:REMAINING_MASS .
+
+cibo:CS012_ContainerAssignment_container_contents_volume_ml_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_volume_ml ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:sourceFunctionSymbol cibo:REMAINING_VOLUME ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:REMAINING_VOLUME .
+
+cibo:CS012_IngredientAssignment_mass_g_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:sourceFunctionSymbol cibo:RETAINED_MASS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:RETAINED_MASS .
+
+cibo:CS012_IngredientAssignment_physical_form_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:sourceFunctionSymbol cibo:SEPARATED_FORM ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SEPARATED_FORM .
+
+cibo:CS012_IngredientAssignment_volume_ml_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:sourceFunctionSymbol cibo:DRAINED_VOLUME ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:DRAINED_VOLUME .
+
+cibo:CS012_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS012_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS012_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:hasConstraintAtom cibo:CS012_InvariantAtom_01,
+        cibo:CS012_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS012_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS012 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS012_ContainerAssignment_container_contents_mass_g_04,
+        cibo:CS012_ContainerAssignment_container_contents_volume_ml_05,
+        cibo:CS012_IngredientAssignment_mass_g_01,
+        cibo:CS012_IngredientAssignment_physical_form_03,
+        cibo:CS012_IngredientAssignment_volume_ml_02 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:CS012,
+        cibo:DRAINED_VOLUME,
+        cibo:OUTPUT_RULE,
+        cibo:REMAINING_MASS,
+        cibo:REMAINING_VOLUME,
+        cibo:RETAINED_MASS,
+        cibo:SEPARATED_FORM,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:physical_form,
+        cibo:volume_ml .
+
+cibo:CS013_ContainerAssignment_container_contents_volume_ml_04 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_volume_ml ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:hasOperator cibo:PLUS ;
+    cibo:sourceContainerProperty cibo:container_contents_volume_ml ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS013_IngredientAssignment_mass_g_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:hasOperator cibo:MINUS ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g .
+
+cibo:CS013_IngredientAssignment_physical_form_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS013_IngredientAssignment_surface_removed_mass_g_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:surface_removed_mass_g ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:sourceFunctionSymbol cibo:RINSE_REMOVED_MASS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:RINSE_REMOVED_MASS .
+
+cibo:CS013_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS013_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g .
+
+cibo:CS013_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:hasConstraintAtom cibo:CS013_InvariantAtom_01,
+        cibo:CS013_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:surface_removed_mass_g .
+
+cibo:CS013_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS013 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:MINUS,
+        cibo:PLUS ;
+    cibo:hasPropertyAssignment cibo:CS013_ContainerAssignment_container_contents_volume_ml_04,
+        cibo:CS013_IngredientAssignment_mass_g_02,
+        cibo:CS013_IngredientAssignment_physical_form_03,
+        cibo:CS013_IngredientAssignment_surface_removed_mass_g_01 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:CS013,
+        cibo:OUTPUT_RULE,
+        cibo:RINSE_REMOVED_MASS,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:physical_form,
+        cibo:surface_removed_mass_g ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS014_ContainerAssignment_container_position_cm_03 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_position_cm ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:sourceFunctionSymbol cibo:COVER_POSITION ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesFunctionSymbol cibo:COVER_POSITION .
+
+cibo:CS014_ContainerAssignment_lid_gap_cm_02 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:lid_gap_cm ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:lid_gap_cm ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:lid_gap_cm ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS014_EmptyOutputAssignment_01 a cibo:EmptyOutputAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:hasOperator cibo:EMPTY_SET ;
+    cibo:targetObjectVariable cibo:OUT_ING_J .
+
+cibo:CS014_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS014_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:hasOperator cibo:AND,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:lid_gap_cm ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN,
+        cibo:VAL ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS014_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:hasConstraintAtom cibo:CS014_InvariantAtom_01,
+        cibo:CS014_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:OUT_CONT_J,
+        cibo:THETA_J ;
+    cibo:usesContainerProperty cibo:lid_gap_cm ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN,
+        cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS014_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS014 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EMPTY_SET,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS014_ContainerAssignment_container_position_cm_03,
+        cibo:CS014_ContainerAssignment_lid_gap_cm_02,
+        cibo:CS014_EmptyOutputAssignment_01 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_position_cm,
+        cibo:lid_gap_cm ;
+    cibo:usesFunctionSymbol cibo:COVER_POSITION,
+        cibo:CS014,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS015_ContainerAssignment_container_temperature_C_06 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_temperature_C ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:ambient_temperature_C ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesParameter cibo:ambient_temperature_C .
+
+cibo:CS015_ContainerAssignment_lid_gap_cm_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:lid_gap_cm ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:lid_gap_cm ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:lid_gap_cm ;
+    cibo:usesParameter cibo:lid_gap_cm .
+
+cibo:CS015_IngredientAssignment_mass_g_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceFunctionSymbol cibo:HOLD_MASS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:HOLD_MASS .
+
+cibo:CS015_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS015_IngredientAssignment_temperature_C_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:temperature_C ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceFunctionSymbol cibo:HOLD_TEMPERATURE ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:HOLD_TEMPERATURE .
+
+cibo:CS015_IngredientAssignment_volume_ml_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceFunctionSymbol cibo:HOLD_VOLUME ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:HOLD_VOLUME .
+
+cibo:CS015_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS015_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:hasOperator cibo:AND,
+        cibo:NOT_MEMBER_OF ;
+    cibo:usesFunctionSymbol cibo:PARAM_SCHEMA .
+
+cibo:CS015_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:hasConstraintAtom cibo:CS015_InvariantAtom_01,
+        cibo:CS015_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:NOT_MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:PARAM_SCHEMA .
+
+cibo:CS015_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS015 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS015_ContainerAssignment_container_temperature_C_06,
+        cibo:CS015_ContainerAssignment_lid_gap_cm_05,
+        cibo:CS015_IngredientAssignment_mass_g_02,
+        cibo:CS015_IngredientAssignment_physical_form_04,
+        cibo:CS015_IngredientAssignment_temperature_C_01,
+        cibo:CS015_IngredientAssignment_volume_ml_03 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_temperature_C,
+        cibo:lid_gap_cm ;
+    cibo:usesFunctionSymbol cibo:CS015,
+        cibo:HOLD_MASS,
+        cibo:HOLD_TEMPERATURE,
+        cibo:HOLD_VOLUME,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:physical_form,
+        cibo:temperature_C,
+        cibo:volume_ml ;
+    cibo:usesParameter cibo:ambient_temperature_C,
+        cibo:lid_gap_cm .
+
+cibo:CS016_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS016_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EMPTY_SET,
+        cibo:EQUALS ;
+    cibo:usesFunctionSymbol cibo:AFFECT_IP .
+
+cibo:CS016_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EMPTY_SET,
+        cibo:EQUALS ;
+    cibo:usesFunctionSymbol cibo:AFFECT_CP .
+
+cibo:CS016_InvariantAtom_04 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:AND,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM ;
+    cibo:usesParameter cibo:lower_bound .
+
+cibo:CS016_InvariantAtom_05 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:AND,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:DOM ;
+    cibo:usesParameter cibo:upper_bound .
+
+cibo:CS016_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasConstraintAtom cibo:CS016_InvariantAtom_01,
+        cibo:CS016_InvariantAtom_02,
+        cibo:CS016_InvariantAtom_03,
+        cibo:CS016_InvariantAtom_04,
+        cibo:CS016_InvariantAtom_05 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EMPTY_SET,
+        cibo:EQUALS,
+        cibo:MEMBER_OF ;
+    cibo:sourceObjectVariable cibo:DOM_THETA_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:AFFECT_CP,
+        cibo:AFFECT_IP,
+        cibo:DOM,
+        cibo:PARAM_DOMAIN_VALIDATE ;
+    cibo:usesParameter cibo:lower_bound,
+        cibo:upper_bound .
+
+cibo:CS016_ObjectIdentityAssignment_01 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J .
+
+cibo:CS016_ObjectIdentityAssignment_02 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS016_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS016 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS016_ObjectIdentityAssignment_01,
+        cibo:CS016_ObjectIdentityAssignment_02 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CS016,
+        cibo:OUTPUT_RULE,
+        cibo:VAL .
+
+cibo:CS017_IngredientAssignment_mass_g_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS017_IngredientAssignment_opening_width_mm_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:opening_width_mm ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:sourceFunctionSymbol cibo:FRACTURE_WIDTH ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:FRACTURE_WIDTH .
+
+cibo:CS017_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:sourceFunctionSymbol cibo:FRACTURE_FORM ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:FRACTURE_FORM .
+
+cibo:CS017_IngredientAssignment_piece_count_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:piece_count ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:sourceFunctionSymbol cibo:FRACTURE_COUNT ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:FRACTURE_COUNT .
+
+cibo:CS017_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS017_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:hasOperator cibo:AND,
+        cibo:GREATER_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:opening_width_mm .
+
+cibo:CS017_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g .
+
+cibo:CS017_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:hasConstraintAtom cibo:CS017_InvariantAtom_01,
+        cibo:CS017_InvariantAtom_02,
+        cibo:CS017_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:GREATER_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:opening_width_mm .
+
+cibo:CS017_ObjectIdentityAssignment_05 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS017_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS017 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS ;
+    cibo:hasPropertyAssignment cibo:CS017_IngredientAssignment_mass_g_03,
+        cibo:CS017_IngredientAssignment_opening_width_mm_01,
+        cibo:CS017_IngredientAssignment_physical_form_04,
+        cibo:CS017_IngredientAssignment_piece_count_02,
+        cibo:CS017_ObjectIdentityAssignment_05 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:CS017,
+        cibo:FRACTURE_COUNT,
+        cibo:FRACTURE_FORM,
+        cibo:FRACTURE_WIDTH,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g,
+        cibo:opening_width_mm,
+        cibo:physical_form,
+        cibo:piece_count .
+
+cibo:CS018_IngredientAssignment_coating_area_cm2_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:coating_area_cm2 ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:sourceFunctionSymbol cibo:SPREAD_AREA ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SPREAD_AREA .
+
+cibo:CS018_IngredientAssignment_coating_thickness_mm_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:coating_thickness_mm ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:sourceFunctionSymbol cibo:SPREAD_THICKNESS ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:SPREAD_THICKNESS .
+
+cibo:CS018_IngredientAssignment_mass_g_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:mass_g ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:hasOperator cibo:PLUS ;
+    cibo:sourceFunctionSymbol cibo:COATING_MASS,
+        cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:mass_g ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:COATING_MASS,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:mass_g ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS018_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS018_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS018_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:hasOperator cibo:AND,
+        cibo:GREATER_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:coating_area_cm2 .
+
+cibo:CS018_InvariantAtom_03 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:hasOperator cibo:AND,
+        cibo:GREATER_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:coating_thickness_mm .
+
+cibo:CS018_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:hasConstraintAtom cibo:CS018_InvariantAtom_01,
+        cibo:CS018_InvariantAtom_02,
+        cibo:CS018_InvariantAtom_03 ;
+    cibo:hasOperator cibo:AND,
+        cibo:GREATER_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:OUT_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:coating_area_cm2,
+        cibo:coating_thickness_mm .
+
+cibo:CS018_ObjectIdentityAssignment_05 a cibo:ObjectIdentityAssignment,
+        cibo:PropertyAssignment ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:hasOperator cibo:EQUALS ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:OUT_CONT_J ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J .
+
+cibo:CS018_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS018 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:hasPropertyAssignment cibo:CS018_IngredientAssignment_coating_area_cm2_01,
+        cibo:CS018_IngredientAssignment_coating_thickness_mm_02,
+        cibo:CS018_IngredientAssignment_mass_g_03,
+        cibo:CS018_IngredientAssignment_physical_form_04,
+        cibo:CS018_ObjectIdentityAssignment_05 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesFunctionSymbol cibo:COATING_MASS,
+        cibo:CS018,
+        cibo:OUTPUT_RULE,
+        cibo:SPREAD_AREA,
+        cibo:SPREAD_THICKNESS,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:coating_area_cm2,
+        cibo:coating_thickness_mm,
+        cibo:mass_g,
+        cibo:physical_form ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS019_ContainerAssignment_container_contents_volume_ml_05 a cibo:ContainerPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsContainerProperty cibo:container_contents_volume_ml ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:hasOperator cibo:PLUS ;
+    cibo:sourceContainerProperty cibo:container_contents_volume_ml ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_CONT_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS019_IngredientAssignment_length_mm_02 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:length_mm ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:sourceFunctionSymbol cibo:EXTRUDE_LENGTH ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:outlet_diameter_mm,
+        cibo:payload_volume_ml,
+        cibo:trajectory_type ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:EXTRUDE_LENGTH ;
+    cibo:usesParameter cibo:outlet_diameter_mm,
+        cibo:payload_volume_ml,
+        cibo:trajectory_type .
+
+cibo:CS019_IngredientAssignment_physical_form_04 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:physical_form ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:sourceFunctionSymbol cibo:VAL ;
+    cibo:sourceIngredientProperty cibo:physical_form ;
+    cibo:sourceObjectVariable cibo:IN_ING_J ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:physical_form .
+
+cibo:CS019_IngredientAssignment_volume_ml_01 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:volume_ml ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:payload_volume_ml ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS019_IngredientAssignment_width_mm_03 a cibo:IngredientPropertyAssignment,
+        cibo:PropertyAssignment ;
+    cibo:assignsIngredientProperty cibo:width_mm ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:sourceParameter cibo:outlet_diameter_mm ;
+    cibo:targetObjectVariable cibo:OUT_ING_J ;
+    cibo:usesParameter cibo:outlet_diameter_mm .
+
+cibo:CS019_InvariantAtom_01 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:sourceObjectVariable cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE .
+
+cibo:CS019_InvariantAtom_02 a cibo:ConstraintAtom ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS019_InvariantExpression a cibo:InvariantExpression ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:hasConstraintAtom cibo:CS019_InvariantAtom_01,
+        cibo:CS019_InvariantAtom_02 ;
+    cibo:hasOperator cibo:AND,
+        cibo:LESS_OR_EQUAL ;
+    cibo:sourceObjectVariable cibo:IN_ING_J,
+        cibo:THETA_J ;
+    cibo:usesFunctionSymbol cibo:PARAM_DOMAIN_VALIDATE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:volume_ml ;
+    cibo:usesParameter cibo:payload_volume_ml .
+
+cibo:CS019_OutputRuleExpression a cibo:OutputRuleExpression ;
+    cibo:belongsToSkill cibo:CS019 ;
+    cibo:hasOperator cibo:AND,
+        cibo:EQUALS,
+        cibo:PLUS ;
+    cibo:hasPropertyAssignment cibo:CS019_ContainerAssignment_container_contents_volume_ml_05,
+        cibo:CS019_IngredientAssignment_length_mm_02,
+        cibo:CS019_IngredientAssignment_physical_form_04,
+        cibo:CS019_IngredientAssignment_volume_ml_01,
+        cibo:CS019_IngredientAssignment_width_mm_03 ;
+    cibo:sourceObjectVariable cibo:CONT_J,
+        cibo:IN_CONT_J,
+        cibo:IN_ING_J,
+        cibo:OUT_CONT_J,
+        cibo:OUT_ING_J,
+        cibo:THETA_J,
+        cibo:TOOL_J ;
+    cibo:usesContainerProperty cibo:container_contents_volume_ml ;
+    cibo:usesFunctionSymbol cibo:CS019,
+        cibo:EXTRUDE_LENGTH,
+        cibo:OUTPUT_RULE,
+        cibo:VAL ;
+    cibo:usesIngredientProperty cibo:length_mm,
+        cibo:physical_form,
+        cibo:volume_ml,
+        cibo:width_mm ;
+    cibo:usesParameter cibo:outlet_diameter_mm,
+        cibo:payload_volume_ml,
+        cibo:trajectory_type .
+
+cibo:ContainerAllowedValue a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( cibo:ContainerClass cibo:BindingValue ) ] .
+
+cibo:Domain_airflow_speed_cm_s a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 200.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "cm/s"^^xsd:string .
+
+cibo:Domain_ambient_temperature_C a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 80.0 ;
+    cibo:minInclusive -20.0 ;
+    cibo:unitSymbol "°C"^^xsd:string .
+
+cibo:Domain_approach_angle_deg a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 180.0 ;
+    cibo:minInclusive -180.0 ;
+    cibo:unitSymbol "degree"^^xsd:string .
+
+cibo:Domain_contact_depth_mm a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 200.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "mm"^^xsd:string .
+
+cibo:Domain_contact_force_N a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 1000.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "N"^^xsd:string .
+
+cibo:Domain_control_mode a cibo:EnumDomain,
+        cibo:ParameterDomain ;
+    cibo:allowedLexicalValue "active"^^xsd:string,
+        "passive"^^xsd:string .
+
+cibo:Domain_duration_s a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 86400.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "s"^^xsd:string .
+
+cibo:Domain_environment_type a cibo:EnumDomain,
+        cibo:ParameterDomain ;
+    cibo:allowedLexicalValue "covered_container"^^xsd:string,
+        "refrigerator"^^xsd:string,
+        "room"^^xsd:string,
+        "warm_chamber"^^xsd:string .
+
+cibo:Domain_heat_transfer_mode a cibo:EnumDomain,
+        cibo:ParameterDomain ;
+    cibo:allowedLexicalValue "bottom_contact"^^xsd:string,
+        "cold_air"^^xsd:string,
+        "hot_air"^^xsd:string,
+        "ice_bath"^^xsd:string,
+        "oil_bath"^^xsd:string,
+        "radiant"^^xsd:string,
+        "steam"^^xsd:string,
+        "water_bath"^^xsd:string .
+
+cibo:Domain_lid_gap_cm a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 20.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "cm"^^xsd:string .
+
+cibo:Domain_linear_speed_cm_s a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 100.0 ;
+    cibo:minInclusive 0.1 ;
+    cibo:unitSymbol "cm/s"^^xsd:string .
+
+cibo:Domain_lower_bound a cibo:ParameterDomain,
+        cibo:UnspecifiedNumericDomain ;
+    cibo:domainPattern "numeric bounds with matching unit"^^xsd:string .
+
+cibo:Domain_outlet_diameter_mm a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 50.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "mm"^^xsd:string .
+
+cibo:Domain_path_length_cm a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 300.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "cm"^^xsd:string .
+
+cibo:Domain_path_spacing_mm a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 100.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "mm"^^xsd:string .
+
+cibo:Domain_payload_mass_g a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 10000.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "g"^^xsd:string .
+
+cibo:Domain_payload_volume_ml a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 10000.0 ;
+    cibo:minInclusive 0.0 ;
+    cibo:unitSymbol "ml"^^xsd:string .
+
+cibo:Domain_ramp_rate_C_per_min a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 30.0 ;
+    cibo:minInclusive -30.0 ;
+    cibo:unitSymbol "°C/min"^^xsd:string .
+
+cibo:Domain_repetition_count a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 10000.0 ;
+    cibo:minInclusive 1.0 .
+
+cibo:Domain_target_property a cibo:EnumDomain,
+        cibo:ParameterDomain ;
+    cibo:allowedLexicalValue "color_Lab"^^xsd:string,
+        "dimension_mm"^^xsd:string,
+        "mass_g"^^xsd:string,
+        "position_cm"^^xsd:string,
+        "temperature_C"^^xsd:string,
+        "time_s"^^xsd:string,
+        "volume_ml"^^xsd:string .
+
+cibo:Domain_target_temperature_C a cibo:NumericDomain,
+        cibo:ParameterDomain ;
+    cibo:maxInclusive 300.0 ;
+    cibo:minInclusive -20.0 ;
+    cibo:unitSymbol "°C"^^xsd:string .
+
+cibo:Domain_trajectory_type a cibo:EnumDomain,
+        cibo:ParameterDomain ;
+    cibo:allowedLexicalValue "arc"^^xsd:string,
+        "circle"^^xsd:string,
+        "line"^^xsd:string,
+        "oscillation"^^xsd:string,
+        "point"^^xsd:string,
+        "spiral"^^xsd:string .
+
+cibo:Domain_upper_bound a cibo:ParameterDomain,
+        cibo:UnspecifiedNumericDomain ;
+    cibo:domainPattern "numeric bounds with matching unit"^^xsd:string .
+
+cibo:EmptyOutputAssignment a owl:Class .
+
+cibo:ExecutionPlan a owl:Class .
+
+cibo:TargetValidate_ContainerOnly a cibo:TargetValidationCase ;
+    cibo:containerInputRequirement cibo:NonEmpty ;
+    cibo:ingredientInputRequirement cibo:Empty ;
+    cibo:targetRequirementCase cibo:ContainerOnly ;
+    cibo:usesObjectVariable cibo:CONT_J,
+        cibo:IN_ING_J .
+
+cibo:TargetValidate_IngredientContainer a cibo:TargetValidationCase ;
+    cibo:containerInputRequirement cibo:NonEmpty ;
+    cibo:ingredientInputRequirement cibo:NonEmpty ;
+    cibo:targetRequirementCase cibo:IngredientContainer ;
+    cibo:usesObjectVariable cibo:CONT_J,
+        cibo:IN_ING_J .
+
+cibo:TargetValidate_IngredientOnly a cibo:TargetValidationCase ;
+    cibo:containerInputRequirement cibo:Empty ;
+    cibo:ingredientInputRequirement cibo:NonEmpty ;
+    cibo:targetRequirementCase cibo:IngredientOnly ;
+    cibo:usesObjectVariable cibo:CONT_J,
+        cibo:IN_ING_J .
+
+cibo:ToolAllowedValue a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( cibo:ToolClass cibo:BindingValue ) ] .
+
+cibo:AFFECT_CP a cibo:FunctionSymbol,
+        owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:ContainerOutputProperty .
+
+cibo:AFFECT_IP a cibo:FunctionSymbol,
+        owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:IngredientOutputProperty .
+
+cibo:BlenderTool a cibo:ToolClass .
+
+cibo:BrushTool a cibo:ToolClass .
+
+cibo:Empty a cibo:InputPresenceState .
+
+cibo:GraterTool a cibo:ToolClass .
+
+cibo:MasherTool a cibo:ToolClass .
+
+cibo:PARAM_DOMAIN a cibo:FunctionSymbol,
+        owl:ObjectProperty ;
+    rdfs:domain cibo:Parameter ;
+    rdfs:range cibo:ParameterDomain .
+
+cibo:PeelerTool a cibo:ToolClass .
+
+cibo:RollingPinTool a cibo:ToolClass .
+
+cibo:UnspecifiedNumericDomain a owl:Class .
+
+cibo:WhiskTool a cibo:ToolClass .
+
+cibo:add a cibo:HumanCookingVerb .
+
+cibo:aerate a cibo:HumanCookingVerb .
+
+cibo:apply_coating a cibo:HumanCookingVerb .
+
+cibo:bake a cibo:HumanCookingVerb .
+
+cibo:barbecue a cibo:HumanCookingVerb .
+
+cibo:baste a cibo:HumanCookingVerb .
+
+cibo:beat a cibo:HumanCookingVerb .
+
+cibo:blanch a cibo:HumanCookingVerb .
+
+cibo:blend a cibo:HumanCookingVerb .
+
+cibo:boil a cibo:HumanCookingVerb .
+
+cibo:break a cibo:HumanCookingVerb .
+
+cibo:break_apart a cibo:HumanCookingVerb .
+
+cibo:break_egg a cibo:HumanCookingVerb .
+
+cibo:bring_to_a_boil a cibo:HumanCookingVerb .
+
+cibo:bring_to_room_temperature a cibo:HumanCookingVerb .
+
+cibo:broil a cibo:HumanCookingVerb .
+
+cibo:brown a cibo:HumanCookingVerb .
+
+cibo:bruise a cibo:HumanCookingVerb .
+
+cibo:brush a cibo:HumanCookingVerb .
+
+cibo:butter a cibo:HumanCookingVerb .
+
+cibo:butterfly a cibo:HumanCookingVerb .
+
+cibo:caramelize a cibo:HumanCookingVerb .
+
+cibo:carve a cibo:HumanCookingVerb .
+
+cibo:char a cibo:HumanCookingVerb .
+
+cibo:check a cibo:HumanCookingVerb .
+
+cibo:check_doneness a cibo:HumanCookingVerb .
+
+cibo:check_temperature a cibo:HumanCookingVerb .
+
+cibo:chill a cibo:HumanCookingVerb .
+
+cibo:chop a cibo:HumanCookingVerb .
+
+cibo:clean a cibo:HumanCookingVerb .
+
+cibo:close a cibo:HumanCookingVerb .
+
+cibo:coat a cibo:HumanCookingVerb .
+
+cibo:cold_shock a cibo:HumanCookingVerb .
+
+cibo:combine a cibo:HumanCookingVerb .
+
+cibo:combine_with a cibo:HumanCookingVerb .
+
+cibo:confirm a cibo:HumanCookingVerb .
+
+cibo:cook a cibo:HumanCookingVerb .
+
+cibo:cool a cibo:HumanCookingVerb .
+
+cibo:cool_down a cibo:HumanCookingVerb .
+
+cibo:cover a cibo:HumanCookingVerb .
+
+cibo:cover_surface_with a cibo:HumanCookingVerb .
+
+cibo:crack a cibo:HumanCookingVerb .
+
+cibo:crack_egg a cibo:HumanCookingVerb .
+
+cibo:cream a cibo:HumanCookingVerb .
+
+cibo:crush a cibo:HumanCookingVerb .
+
+cibo:cube a cibo:HumanCookingVerb .
+
+cibo:cut a cibo:HumanCookingVerb .
+
+cibo:cut_into_pieces a cibo:HumanCookingVerb .
+
+cibo:deep_fry a cibo:HumanCookingVerb .
+
+cibo:deposit a cibo:HumanCookingVerb .
+
+cibo:develop_dough a cibo:HumanCookingVerb .
+
+cibo:dice a cibo:HumanCookingVerb .
+
+cibo:discard a cibo:HumanCookingVerb .
+
+cibo:dispense a cibo:HumanCookingVerb .
+
+cibo:drain a cibo:HumanCookingVerb .
+
+cibo:drizzle a cibo:HumanCookingVerb .
+
+cibo:drop a cibo:HumanCookingVerb .
+
+cibo:dust a cibo:HumanCookingVerb .
+
+cibo:emulsify a cibo:HumanCookingVerb .
+
+cibo:extract a cibo:HumanCookingVerb .
+
+cibo:extrude a cibo:HumanCookingVerb .
+
+cibo:extrude_through_nozzle a cibo:HumanCookingVerb .
+
+cibo:ferment a cibo:HumanCookingVerb .
+
+cibo:fill a cibo:HumanCookingVerb .
+
+cibo:fill_cavity a cibo:HumanCookingVerb .
+
+cibo:filter a cibo:HumanCookingVerb .
+
+cibo:finely_grate a cibo:HumanCookingVerb .
+
+cibo:flatten a cibo:HumanCookingVerb .
+
+cibo:flatten_by_pressing a cibo:HumanCookingVerb .
+
+cibo:fold a cibo:HumanCookingVerb .
+
+cibo:fold_dough a cibo:HumanCookingVerb .
+
+cibo:form a cibo:HumanCookingVerb .
+
+cibo:form_into a cibo:HumanCookingVerb .
+
+cibo:freeze a cibo:HumanCookingVerb .
+
+cibo:frost a cibo:HumanCookingVerb .
+
+cibo:fry a cibo:HumanCookingVerb .
+
+cibo:glaze a cibo:HumanCookingVerb .
+
+cibo:grate a cibo:HumanCookingVerb .
+
+cibo:grease a cibo:HumanCookingVerb .
+
+cibo:grill a cibo:HumanCookingVerb .
+
+cibo:grind a cibo:HumanCookingVerb .
+
+cibo:halve a cibo:HumanCookingVerb .
+
+cibo:heat a cibo:HumanCookingVerb .
+
+cibo:hold a cibo:HumanCookingVerb .
+
+cibo:homogenize a cibo:HumanCookingVerb .
+
+cibo:husk a cibo:HumanCookingVerb .
+
+cibo:incorporate a cibo:HumanCookingVerb .
+
+cibo:infuse a cibo:HumanCookingVerb .
+
+cibo:inject a cibo:HumanCookingVerb .
+
+cibo:inject_into a cibo:HumanCookingVerb .
+
+cibo:inspect a cibo:HumanCookingVerb .
+
+cibo:julienne a cibo:HumanCookingVerb .
+
+cibo:knead a cibo:HumanCookingVerb .
+
+cibo:ladle_in a cibo:HumanCookingVerb .
+
+cibo:ladle_out a cibo:HumanCookingVerb .
+
+cibo:leave a cibo:HumanCookingVerb .
+
+cibo:leave_to_cool a cibo:HumanCookingVerb .
+
+cibo:let_cool a cibo:HumanCookingVerb .
+
+cibo:let_sit a cibo:HumanCookingVerb .
+
+cibo:let_stand a cibo:HumanCookingVerb .
+
+cibo:lid a cibo:HumanCookingVerb .
+
+cibo:lift_out a cibo:HumanCookingVerb .
+
+cibo:load a cibo:HumanCookingVerb .
+
+cibo:look_for a cibo:HumanCookingVerb .
+
+cibo:loosely_cover a cibo:HumanCookingVerb .
+
+cibo:make_balls a cibo:HumanCookingVerb .
+
+cibo:marinate a cibo:HumanCookingVerb .
+
+cibo:mash a cibo:HumanCookingVerb .
+
+cibo:massage_dough a cibo:HumanCookingVerb .
+
+cibo:measure a cibo:HumanCookingVerb .
+
+cibo:melt a cibo:HumanCookingVerb .
+
+cibo:microplane a cibo:HumanCookingVerb .
+
+cibo:mince a cibo:HumanCookingVerb .
+
+cibo:mix a cibo:HumanCookingVerb .
+
+cibo:mold a cibo:HumanCookingVerb .
+
+cibo:monitor a cibo:HumanCookingVerb .
+
+cibo:move_into a cibo:HumanCookingVerb .
+
+cibo:oil a cibo:HumanCookingVerb .
+
+cibo:open_shell a cibo:HumanCookingVerb .
+
+cibo:paint a cibo:HumanCookingVerb .
+
+cibo:pan_fry a cibo:HumanCookingVerb .
+
+cibo:parboil a cibo:HumanCookingVerb .
+
+cibo:pare a cibo:HumanCookingVerb .
+
+cibo:pat a cibo:HumanCookingVerb .
+
+cibo:peel a cibo:HumanCookingVerb .
+
+cibo:pick_out a cibo:HumanCookingVerb .
+
+cibo:pipe a cibo:HumanCookingVerb .
+
+cibo:pipe_into a cibo:HumanCookingVerb .
+
+cibo:place a cibo:HumanCookingVerb .
+
+cibo:place_lid_on a cibo:HumanCookingVerb .
+
+cibo:poach a cibo:HumanCookingVerb .
+
+cibo:pound a cibo:HumanCookingVerb .
+
+cibo:pour a cibo:HumanCookingVerb .
+
+cibo:pour_off a cibo:HumanCookingVerb .
+
+cibo:pour_off_liquid a cibo:HumanCookingVerb .
+
+cibo:press a cibo:HumanCookingVerb .
+
+cibo:press_flat a cibo:HumanCookingVerb .
+
+cibo:press_out a cibo:HumanCookingVerb .
+
+cibo:probe a cibo:HumanCookingVerb .
+
+cibo:proof a cibo:HumanCookingVerb .
+
+cibo:pulverize a cibo:HumanCookingVerb .
+
+cibo:punch_down a cibo:HumanCookingVerb .
+
+cibo:puree_by_pressing a cibo:HumanCookingVerb .
+
+cibo:put a cibo:HumanCookingVerb .
+
+cibo:quarter a cibo:HumanCookingVerb .
+
+cibo:ramp_rate_C_per_min a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_ramp_rate_C_per_min .
+
+cibo:rasp a cibo:HumanCookingVerb .
+
+cibo:reduce a cibo:HumanCookingVerb .
+
+cibo:refresh a cibo:HumanCookingVerb .
+
+cibo:refrigerate a cibo:HumanCookingVerb .
+
+cibo:reheat a cibo:HumanCookingVerb .
+
+cibo:remove a cibo:HumanCookingVerb .
+
+cibo:remove_excess_liquid a cibo:HumanCookingVerb .
+
+cibo:remove_lid a cibo:HumanCookingVerb .
+
+cibo:remove_outer_layer a cibo:HumanCookingVerb .
+
+cibo:remove_peel a cibo:HumanCookingVerb .
+
+cibo:remove_skin a cibo:HumanCookingVerb .
+
+cibo:rest a cibo:HumanCookingVerb .
+
+cibo:rest_until_cool a cibo:HumanCookingVerb .
+
+cibo:rinse a cibo:HumanCookingVerb .
+
+cibo:rinse_off a cibo:HumanCookingVerb .
+
+cibo:rinse_under_water a cibo:HumanCookingVerb .
+
+cibo:rise a cibo:HumanCookingVerb .
+
+cibo:roast a cibo:HumanCookingVerb .
+
+cibo:roll a cibo:HumanCookingVerb .
+
+cibo:roll_out a cibo:HumanCookingVerb .
+
+cibo:rub a cibo:HumanCookingVerb .
+
+cibo:saute a cibo:HumanCookingVerb .
+
+cibo:scald a cibo:HumanCookingVerb .
+
+cibo:scatter a cibo:HumanCookingVerb .
+
+cibo:scoop_out a cibo:HumanCookingVerb .
+
+cibo:score a cibo:HumanCookingVerb .
+
+cibo:scrape a cibo:HumanCookingVerb .
+
+cibo:scrub a cibo:HumanCookingVerb .
+
+cibo:seal a cibo:HumanCookingVerb .
+
+cibo:sear a cibo:HumanCookingVerb .
+
+cibo:season a cibo:HumanCookingVerb .
+
+cibo:segment a cibo:HumanCookingVerb .
+
+cibo:separate a cibo:HumanCookingVerb .
+
+cibo:set a cibo:HumanCookingVerb .
+
+cibo:shake a cibo:HumanCookingVerb .
+
+cibo:shape a cibo:HumanCookingVerb .
+
+cibo:shape_into a cibo:HumanCookingVerb .
+
+cibo:shave a cibo:HumanCookingVerb .
+
+cibo:sheet a cibo:HumanCookingVerb .
+
+cibo:shred a cibo:HumanCookingVerb .
+
+cibo:sieve a cibo:HumanCookingVerb .
+
+cibo:sift a cibo:HumanCookingVerb .
+
+cibo:simmer a cibo:HumanCookingVerb .
+
+cibo:skin a cibo:HumanCookingVerb .
+
+cibo:slice a cibo:HumanCookingVerb .
+
+cibo:slit a cibo:HumanCookingVerb .
+
+cibo:smash a cibo:HumanCookingVerb .
+
+cibo:smear a cibo:HumanCookingVerb .
+
+cibo:snap a cibo:HumanCookingVerb .
+
+cibo:soak a cibo:HumanCookingVerb .
+
+cibo:soak_briefly a cibo:HumanCookingVerb .
+
+cibo:split a cibo:HumanCookingVerb .
+
+cibo:split_shell a cibo:HumanCookingVerb .
+
+cibo:spoon_in a cibo:HumanCookingVerb .
+
+cibo:spoon_out a cibo:HumanCookingVerb .
+
+cibo:spread a cibo:HumanCookingVerb .
+
+cibo:sprinkle a cibo:HumanCookingVerb .
+
+cibo:squeeze a cibo:HumanCookingVerb .
+
+cibo:squeeze_out a cibo:HumanCookingVerb .
+
+cibo:squeeze_out_liquid a cibo:HumanCookingVerb .
+
+cibo:squirt a cibo:HumanCookingVerb .
+
+cibo:steam a cibo:HumanCookingVerb .
+
+cibo:steep a cibo:HumanCookingVerb .
+
+cibo:stir a cibo:HumanCookingVerb .
+
+cibo:stir_fry a cibo:HumanCookingVerb .
+
+cibo:strain a cibo:HumanCookingVerb .
+
+cibo:stretch a cibo:HumanCookingVerb .
+
+cibo:stretch_fold a cibo:HumanCookingVerb .
+
+cibo:strew a cibo:HumanCookingVerb .
+
+cibo:strip a cibo:HumanCookingVerb .
+
+cibo:stuff a cibo:HumanCookingVerb .
+
+cibo:swirl a cibo:HumanCookingVerb .
+
+cibo:take_from a cibo:HumanCookingVerb .
+
+cibo:take_out a cibo:HumanCookingVerb .
+
+cibo:test a cibo:HumanCookingVerb .
+
+cibo:test_with_fork a cibo:HumanCookingVerb .
+
+cibo:test_with_knife a cibo:HumanCookingVerb .
+
+cibo:tip_in a cibo:HumanCookingVerb .
+
+cibo:toast a cibo:HumanCookingVerb .
+
+cibo:toss a cibo:HumanCookingVerb .
+
+cibo:transfer a cibo:HumanCookingVerb .
+
+cibo:trim a cibo:HumanCookingVerb .
+
+cibo:uncover a cibo:HumanCookingVerb .
+
+cibo:unseal a cibo:HumanCookingVerb .
+
+cibo:unwrap a cibo:HumanCookingVerb .
+
+cibo:verify a cibo:HumanCookingVerb .
+
+cibo:wait a cibo:HumanCookingVerb .
+
+cibo:warm a cibo:HumanCookingVerb .
+
+cibo:wash a cibo:HumanCookingVerb .
+
+cibo:wash_off a cibo:HumanCookingVerb .
+
+cibo:weigh a cibo:HumanCookingVerb .
+
+cibo:whip a cibo:HumanCookingVerb .
+
+cibo:whisk a cibo:HumanCookingVerb .
+
+cibo:work_dough a cibo:HumanCookingVerb .
+
+cibo:wrap a cibo:HumanCookingVerb .
+
+cibo:wring_out a cibo:HumanCookingVerb .
+
+cibo:zest a cibo:HumanCookingVerb .
+
+cibo:BindingValue a owl:Class ;
+    owl:oneOf ( cibo:None ) .
+
+cibo:COATING_MASS a cibo:FunctionSymbol .
+
+cibo:COVER_POSITION a cibo:FunctionSymbol .
+
+cibo:CRUSH_COUNT a cibo:FunctionSymbol .
+
+cibo:CRUSH_FORM a cibo:FunctionSymbol .
+
+cibo:CRUSH_HEIGHT a cibo:FunctionSymbol .
+
+cibo:CRUSH_LENGTH a cibo:FunctionSymbol .
+
+cibo:CRUSH_WIDTH a cibo:FunctionSymbol .
+
+cibo:CUT_COUNT a cibo:FunctionSymbol .
+
+cibo:CUT_FORM a cibo:FunctionSymbol .
+
+cibo:ContainerOnly a cibo:TargetRequirement .
+
+cibo:CrusherTool a cibo:ToolClass .
+
+cibo:DEST_POS a cibo:FunctionSymbol .
+
+cibo:DRAINED_VOLUME a cibo:FunctionSymbol .
+
+cibo:EXTRUDE_LENGTH a cibo:FunctionSymbol .
+
+cibo:FRACTURE_COUNT a cibo:FunctionSymbol .
+
+cibo:FRACTURE_FORM a cibo:FunctionSymbol .
+
+cibo:FRACTURE_WIDTH a cibo:FunctionSymbol .
+
+cibo:GRATED_COUNT a cibo:FunctionSymbol .
+
+cibo:GRATED_MASS a cibo:FunctionSymbol .
+
+cibo:GRATE_LENGTH a cibo:FunctionSymbol .
+
+cibo:GrammarRule a owl:Class .
+
+cibo:HOLD_TEMPERATURE a cibo:FunctionSymbol .
+
+cibo:IMPLIES a cibo:Operator .
+
+cibo:KNEAD_AREA a cibo:FunctionSymbol .
+
+cibo:KNEAD_HEIGHT a cibo:FunctionSymbol .
+
+cibo:MIX_COLOR_A a cibo:FunctionSymbol .
+
+cibo:MIX_COLOR_B a cibo:FunctionSymbol .
+
+cibo:MIX_COLOR_L a cibo:FunctionSymbol .
+
+cibo:MIX_HEIGHT a cibo:FunctionSymbol .
+
+cibo:MIX_PIECE_COUNT a cibo:FunctionSymbol .
+
+cibo:MixerTool a cibo:ToolClass .
+
+cibo:OUTSIDE a cibo:FunctionSymbol .
+
+cibo:PEEL_AREA a cibo:FunctionSymbol .
+
+cibo:PEEL_REMOVED_MASS a cibo:FunctionSymbol .
+
+cibo:REMAINING_MASS a cibo:FunctionSymbol .
+
+cibo:REMAINING_VOLUME a cibo:FunctionSymbol .
+
+cibo:RETAINED_MASS a cibo:FunctionSymbol .
+
+cibo:RINSE_REMOVED_MASS a cibo:FunctionSymbol .
+
+cibo:ROLL_LENGTH a cibo:FunctionSymbol .
+
+cibo:ROLL_WIDTH a cibo:FunctionSymbol .
+
+cibo:SEPARATED_FORM a cibo:FunctionSymbol .
+
+cibo:SPREAD_AREA a cibo:FunctionSymbol .
+
+cibo:SPREAD_THICKNESS a cibo:FunctionSymbol .
+
+cibo:THERM_COLOR_A a cibo:FunctionSymbol .
+
+cibo:THERM_COLOR_B a cibo:FunctionSymbol .
+
+cibo:THERM_COLOR_L a cibo:FunctionSymbol .
+
+cibo:THERM_FORM a cibo:FunctionSymbol .
+
+cibo:THERM_MASS a cibo:FunctionSymbol .
+
+cibo:THERM_VOLUME a cibo:FunctionSymbol .
+
+cibo:TongsTool a cibo:ToolClass .
+
+cibo:airflow_speed_cm_s a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_airflow_speed_cm_s .
+
+cibo:decant a cibo:HumanCookingVerb .
+
+cibo:heat_transfer_mode a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_heat_transfer_mode .
+
+cibo:ice a cibo:HumanCookingVerb .
+
+cibo:open a cibo:HumanCookingVerb .
+
+cibo:reserve a cibo:HumanCookingVerb .
+
+cibo:set_aside a cibo:HumanCookingVerb .
+
+cibo:target_property a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_target_property .
+
+cibo:InputPresenceState a owl:Class .
+
+cibo:KnifeTool a cibo:ToolClass .
+
+cibo:MeasuringTool a cibo:ToolClass .
+
+cibo:NOT_MEMBER_OF a cibo:Operator .
+
+cibo:NonEmpty a cibo:InputPresenceState .
+
+cibo:PARAM_SCHEMA a cibo:FunctionSymbol,
+        owl:ObjectProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range cibo:Parameter .
+
+cibo:PhysicalCategory a owl:Class ;
+    owl:oneOf ( cibo:Solid cibo:Liquid cibo:Mixture ) .
+
+cibo:SpatulaTool a cibo:ToolClass .
+
+cibo:StrainerTool a cibo:ToolClass .
+
+cibo:container_position_cm a cibo:ContainerOutputProperty .
+
+cibo:peeled_area_cm2 a cibo:IngredientOutputProperty .
+
+cibo:CASE a cibo:FunctionSymbol .
+
+cibo:EMPTY_SET a cibo:Operator .
+
+cibo:GREATER_OR_EQUAL a cibo:Operator .
+
+cibo:LadleTool a cibo:ToolClass .
+
+cibo:None a cibo:BindingValue .
+
+cibo:TargetRequirement a owl:Class ;
+    owl:oneOf ( cibo:IngredientOnly cibo:ContainerOnly cibo:IngredientContainer ) .
+
+cibo:ThermometerTool a cibo:ToolClass .
+
+cibo:lower_bound a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_lower_bound .
+
+cibo:upper_bound a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_upper_bound .
+
+cibo:EnumDomain a owl:Class .
+
+cibo:HOLD_MASS a cibo:FunctionSymbol .
+
+cibo:HOLD_VOLUME a cibo:FunctionSymbol .
+
+cibo:OR a cibo:Operator .
+
+cibo:approach_angle_deg a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_approach_angle_deg .
+
+cibo:coating_area_cm2 a cibo:IngredientOutputProperty .
+
+cibo:coating_thickness_mm a cibo:IngredientOutputProperty .
+
+cibo:environment_type a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_environment_type .
+
+cibo:opening_width_mm a cibo:IngredientOutputProperty .
+
+cibo:MINUS a cibo:Operator .
+
+cibo:SpoonTool a cibo:ToolClass .
+
+cibo:area_cm2 a cibo:IngredientOutputProperty .
+
+cibo:color_L a cibo:IngredientOutputProperty .
+
+cibo:color_a a cibo:IngredientOutputProperty .
+
+cibo:color_b a cibo:IngredientOutputProperty .
+
+cibo:position_cm a cibo:IngredientOutputProperty .
+
+cibo:BakingDishContainer a cibo:ContainerClass .
+
+cibo:BlenderJarContainer a cibo:ContainerClass .
+
+cibo:FryerContainer a cibo:ContainerClass .
+
+cibo:OvenChamberContainer a cibo:ContainerClass .
+
+cibo:PanContainer a cibo:ContainerClass .
+
+cibo:SUM_VAL a cibo:FunctionSymbol .
+
+cibo:SteamerContainer a cibo:ContainerClass .
+
+cibo:TargetValidationCase a owl:Class .
+
+
+# ---------------------------------------------------------------------------
+# Ordered CookingSkillProfile blocks (CS001-CS019)
+# ---------------------------------------------------------------------------
+
+cibo:CS001 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:add,
+        cibo:combine_with,
+        cibo:deposit,
+        cibo:drizzle,
+        cibo:drop,
+        cibo:dust,
+        cibo:fill,
+        cibo:ladle_in,
+        cibo:load,
+        cibo:move_into,
+        cibo:place,
+        cibo:pour,
+        cibo:put,
+        cibo:scatter,
+        cibo:season,
+        cibo:spoon_in,
+        cibo:sprinkle,
+        cibo:strew,
+        cibo:tip_in,
+        cibo:transfer ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm,
+        cibo:path_length_cm,
+        cibo:payload_mass_g,
+        cibo:payload_volume_ml,
+        cibo:trajectory_type ;
+    cibo:REQUIRED_PARAM cibo:linear_speed_cm_s,
+        cibo:path_length_cm,
+        cibo:trajectory_type ;
+    cibo:TOOL_ALLOWED cibo:LadleTool,
+        cibo:MeasuringTool,
+        cibo:RobotGripperTool,
+        cibo:SpoonTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:BlenderJarContainer,
+        cibo:CuttingBoardSurface,
+        cibo:FryerContainer,
+        cibo:MixingBowlContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PlateContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:physical_form,
+        cibo:position_cm,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:hasInvariantExpression cibo:CS001_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS001_OutputRuleExpression .
+
+cibo:CS002 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:decant,
+        cibo:discard,
+        cibo:extract,
+        cibo:ladle_out,
+        cibo:lift_out,
+        cibo:pick_out,
+        cibo:pour_off,
+        cibo:remove,
+        cibo:reserve,
+        cibo:scoop_out,
+        cibo:set_aside,
+        cibo:spoon_out,
+        cibo:take_from,
+        cibo:take_out ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_force_N,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm,
+        cibo:payload_mass_g,
+        cibo:payload_volume_ml ;
+    cibo:REQUIRED_PARAM cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:TOOL_ALLOWED cibo:LadleTool,
+        cibo:RobotGripperTool,
+        cibo:SpoonTool,
+        cibo:StrainerTool,
+        cibo:TongsTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:BlenderJarContainer,
+        cibo:CuttingBoardSurface,
+        cibo:FryerContainer,
+        cibo:MixingBowlContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PlateContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:physical_form,
+        cibo:position_cm,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:hasInvariantExpression cibo:CS002_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS002_OutputRuleExpression .
+
+cibo:CS003 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:bake,
+        cibo:barbecue,
+        cibo:blanch,
+        cibo:boil,
+        cibo:bring_to_a_boil,
+        cibo:broil,
+        cibo:brown,
+        cibo:caramelize,
+        cibo:char,
+        cibo:cook,
+        cibo:deep_fry,
+        cibo:fry,
+        cibo:grill,
+        cibo:heat,
+        cibo:melt,
+        cibo:pan_fry,
+        cibo:parboil,
+        cibo:poach,
+        cibo:reduce,
+        cibo:reheat,
+        cibo:roast,
+        cibo:saute,
+        cibo:scald,
+        cibo:sear,
+        cibo:simmer,
+        cibo:steam,
+        cibo:stir_fry,
+        cibo:toast,
+        cibo:warm ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:duration_s,
+        cibo:heat_transfer_mode,
+        cibo:lid_gap_cm,
+        cibo:ramp_rate_C_per_min,
+        cibo:target_temperature_C ;
+    cibo:REQUIRED_PARAM cibo:duration_s,
+        cibo:heat_transfer_mode,
+        cibo:target_temperature_C ;
+    cibo:TOOL_ALLOWED cibo:None,
+        cibo:RobotGripperTool,
+        cibo:SpatulaTool,
+        cibo:ThermometerTool,
+        cibo:TongsTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:FryerContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer ;
+    cibo:AFFECT_IP cibo:color_L,
+        cibo:color_a,
+        cibo:color_b,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:temperature_C,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_temperature_C,
+        cibo:lid_gap_cm ;
+    cibo:hasInvariantExpression cibo:CS003_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS003_OutputRuleExpression .
+
+cibo:CS004 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:bring_to_room_temperature,
+        cibo:chill,
+        cibo:cold_shock,
+        cibo:cool,
+        cibo:cool_down,
+        cibo:freeze,
+        cibo:ice,
+        cibo:leave_to_cool,
+        cibo:let_cool,
+        cibo:refrigerate,
+        cibo:rest_until_cool ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:airflow_speed_cm_s,
+        cibo:ambient_temperature_C,
+        cibo:control_mode,
+        cibo:duration_s,
+        cibo:environment_type,
+        cibo:lid_gap_cm,
+        cibo:target_temperature_C ;
+    cibo:REQUIRED_PARAM cibo:control_mode,
+        cibo:duration_s ;
+    cibo:TOOL_ALLOWED cibo:None,
+        cibo:RobotGripperTool,
+        cibo:ThermometerTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:BlenderJarContainer,
+        cibo:CuttingBoardSurface,
+        cibo:FryerContainer,
+        cibo:MixingBowlContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PlateContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:physical_form,
+        cibo:temperature_C,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_temperature_C,
+        cibo:lid_gap_cm ;
+    cibo:hasInvariantExpression cibo:CS004_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS004_OutputRuleExpression .
+
+cibo:CS005 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:aerate,
+        cibo:beat,
+        cibo:blend,
+        cibo:combine,
+        cibo:cream,
+        cibo:emulsify,
+        cibo:fold,
+        cibo:homogenize,
+        cibo:incorporate,
+        cibo:mix,
+        cibo:shake,
+        cibo:stir,
+        cibo:swirl,
+        cibo:toss,
+        cibo:whip,
+        cibo:whisk ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm,
+        cibo:repetition_count,
+        cibo:trajectory_type ;
+    cibo:REQUIRED_PARAM cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:trajectory_type ;
+    cibo:TOOL_ALLOWED cibo:BlenderTool,
+        cibo:MixerTool,
+        cibo:SpatulaTool,
+        cibo:SpoonTool,
+        cibo:WhiskTool ;
+    cibo:CONT_ALLOWED cibo:BlenderJarContainer,
+        cibo:MixingBowlContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer ;
+    cibo:AFFECT_IP cibo:color_L,
+        cibo:color_a,
+        cibo:color_b,
+        cibo:height_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:hasInvariantExpression cibo:CS005_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS005_OutputRuleExpression .
+
+cibo:CS006 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:butterfly,
+        cibo:carve,
+        cibo:chop,
+        cibo:cube,
+        cibo:cut,
+        cibo:cut_into_pieces,
+        cibo:dice,
+        cibo:halve,
+        cibo:julienne,
+        cibo:mince,
+        cibo:quarter,
+        cibo:score,
+        cibo:segment,
+        cibo:slice,
+        cibo:slit,
+        cibo:trim ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:approach_angle_deg,
+        cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:linear_speed_cm_s,
+        cibo:path_spacing_mm,
+        cibo:repetition_count ;
+    cibo:REQUIRED_PARAM cibo:contact_depth_mm,
+        cibo:linear_speed_cm_s,
+        cibo:path_spacing_mm,
+        cibo:repetition_count ;
+    cibo:TOOL_ALLOWED cibo:KnifeTool ;
+    cibo:CONT_ALLOWED cibo:CuttingBoardSurface,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:height_mm,
+        cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:width_mm ;
+    cibo:hasInvariantExpression cibo:CS006_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS006_OutputRuleExpression .
+
+cibo:CS007 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:husk,
+        cibo:pare,
+        cibo:peel,
+        cibo:remove_outer_layer,
+        cibo:remove_peel,
+        cibo:remove_skin,
+        cibo:skin,
+        cibo:strip ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:REQUIRED_PARAM cibo:contact_depth_mm,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:TOOL_ALLOWED cibo:KnifeTool,
+        cibo:PeelerTool ;
+    cibo:CONT_ALLOWED cibo:CuttingBoardSurface,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:peeled_area_cm2,
+        cibo:physical_form,
+        cibo:surface_removed_mass_g ;
+    cibo:hasInvariantExpression cibo:CS007_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS007_OutputRuleExpression .
+
+cibo:CS008 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:finely_grate,
+        cibo:grate,
+        cibo:microplane,
+        cibo:rasp,
+        cibo:scrape,
+        cibo:shave,
+        cibo:shred,
+        cibo:zest ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_force_N,
+        cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm ;
+    cibo:REQUIRED_PARAM cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm ;
+    cibo:TOOL_ALLOWED cibo:GraterTool ;
+    cibo:CONT_ALLOWED cibo:MixingBowlContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:width_mm ;
+    cibo:hasInvariantExpression cibo:CS008_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS008_OutputRuleExpression .
+
+cibo:CS009 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:bruise,
+        cibo:crush,
+        cibo:flatten_by_pressing,
+        cibo:grind,
+        cibo:mash,
+        cibo:pound,
+        cibo:press,
+        cibo:pulverize,
+        cibo:puree_by_pressing,
+        cibo:smash ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:duration_s,
+        cibo:repetition_count ;
+    cibo:REQUIRED_PARAM cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:repetition_count ;
+    cibo:TOOL_ALLOWED cibo:CrusherTool,
+        cibo:MasherTool,
+        cibo:SpoonTool ;
+    cibo:CONT_ALLOWED cibo:MixingBowlContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:height_mm,
+        cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:piece_count,
+        cibo:width_mm ;
+    cibo:hasInvariantExpression cibo:CS009_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS009_OutputRuleExpression .
+
+cibo:CS010 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:develop_dough,
+        cibo:fold_dough,
+        cibo:knead,
+        cibo:massage_dough,
+        cibo:punch_down,
+        cibo:stretch_fold,
+        cibo:work_dough ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_force_N,
+        cibo:duration_s,
+        cibo:path_length_cm,
+        cibo:repetition_count ;
+    cibo:REQUIRED_PARAM cibo:contact_force_N,
+        cibo:duration_s,
+        cibo:path_length_cm,
+        cibo:repetition_count ;
+    cibo:TOOL_ALLOWED cibo:MixerTool,
+        cibo:RobotGripperTool ;
+    cibo:CONT_ALLOWED cibo:MixingBowlContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:area_cm2,
+        cibo:height_mm,
+        cibo:mass_g,
+        cibo:physical_form ;
+    cibo:AFFECT_CP cibo:container_contents_mass_g ;
+    cibo:hasInvariantExpression cibo:CS010_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS010_OutputRuleExpression .
+
+cibo:CS011 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:flatten,
+        cibo:form,
+        cibo:form_into,
+        cibo:make_balls,
+        cibo:mold,
+        cibo:pat,
+        cibo:press_flat,
+        cibo:roll,
+        cibo:roll_out,
+        cibo:shape,
+        cibo:shape_into,
+        cibo:sheet,
+        cibo:stretch ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:REQUIRED_PARAM cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:TOOL_ALLOWED cibo:RobotGripperTool,
+        cibo:RollingPinTool ;
+    cibo:CONT_ALLOWED cibo:CuttingBoardSurface,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:area_cm2,
+        cibo:height_mm,
+        cibo:length_mm,
+        cibo:mass_g,
+        cibo:physical_form,
+        cibo:width_mm ;
+    cibo:hasInvariantExpression cibo:CS011_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS011_OutputRuleExpression .
+
+cibo:CS012 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:decant,
+        cibo:drain,
+        cibo:filter,
+        cibo:pour_off_liquid,
+        cibo:remove_excess_liquid,
+        cibo:separate,
+        cibo:sieve,
+        cibo:sift,
+        cibo:squeeze_out_liquid,
+        cibo:strain,
+        cibo:wring_out ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture ;
+    cibo:PARAM_SCHEMA cibo:approach_angle_deg,
+        cibo:duration_s,
+        cibo:outlet_diameter_mm,
+        cibo:repetition_count ;
+    cibo:REQUIRED_PARAM cibo:approach_angle_deg,
+        cibo:duration_s,
+        cibo:outlet_diameter_mm ;
+    cibo:TOOL_ALLOWED cibo:LadleTool,
+        cibo:StrainerTool ;
+    cibo:CONT_ALLOWED cibo:MixingBowlContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:StrainerContainer ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:physical_form,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_contents_mass_g,
+        cibo:container_contents_volume_ml ;
+    cibo:hasInvariantExpression cibo:CS012_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS012_OutputRuleExpression .
+
+cibo:CS013 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:clean,
+        cibo:refresh,
+        cibo:rinse,
+        cibo:rinse_off,
+        cibo:rinse_under_water,
+        cibo:scrub,
+        cibo:soak_briefly,
+        cibo:wash,
+        cibo:wash_off ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:payload_volume_ml ;
+    cibo:REQUIRED_PARAM cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:payload_volume_ml ;
+    cibo:TOOL_ALLOWED cibo:RobotGripperTool,
+        cibo:StrainerTool ;
+    cibo:CONT_ALLOWED cibo:MixingBowlContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:physical_form,
+        cibo:surface_removed_mass_g ;
+    cibo:AFFECT_CP cibo:container_contents_volume_ml ;
+    cibo:hasInvariantExpression cibo:CS013_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS013_OutputRuleExpression .
+
+cibo:CS014 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:close,
+        cibo:cover,
+        cibo:lid,
+        cibo:loosely_cover,
+        cibo:open,
+        cibo:place_lid_on,
+        cibo:remove_lid,
+        cibo:seal,
+        cibo:uncover,
+        cibo:unseal,
+        cibo:unwrap,
+        cibo:wrap ;
+    cibo:TARGET_REQUIREMENT cibo:ContainerOnly ;
+    cibo:PARAM_SCHEMA cibo:contact_force_N,
+        cibo:lid_gap_cm,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:REQUIRED_PARAM cibo:lid_gap_cm,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm ;
+    cibo:TOOL_ALLOWED cibo:RobotGripperTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:BlenderJarContainer,
+        cibo:CuttingBoardSurface,
+        cibo:FryerContainer,
+        cibo:MixingBowlContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PlateContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_CP cibo:container_position_cm,
+        cibo:lid_gap_cm ;
+    cibo:hasInvariantExpression cibo:CS014_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS014_OutputRuleExpression .
+
+cibo:CS015 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:ferment,
+        cibo:hold,
+        cibo:infuse,
+        cibo:leave,
+        cibo:let_sit,
+        cibo:let_stand,
+        cibo:marinate,
+        cibo:proof,
+        cibo:reserve,
+        cibo:rest,
+        cibo:rise,
+        cibo:set,
+        cibo:set_aside,
+        cibo:soak,
+        cibo:steep,
+        cibo:wait ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:airflow_speed_cm_s,
+        cibo:ambient_temperature_C,
+        cibo:duration_s,
+        cibo:environment_type,
+        cibo:lid_gap_cm ;
+    cibo:REQUIRED_PARAM cibo:ambient_temperature_C,
+        cibo:duration_s,
+        cibo:environment_type ;
+    cibo:TOOL_ALLOWED cibo:None,
+        cibo:ThermometerTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:BlenderJarContainer,
+        cibo:CuttingBoardSurface,
+        cibo:FryerContainer,
+        cibo:MixingBowlContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PlateContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:physical_form,
+        cibo:temperature_C,
+        cibo:volume_ml ;
+    cibo:AFFECT_CP cibo:container_temperature_C,
+        cibo:lid_gap_cm ;
+    cibo:hasInvariantExpression cibo:CS015_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS015_OutputRuleExpression .
+
+cibo:CS016 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:check,
+        cibo:check_doneness,
+        cibo:check_temperature,
+        cibo:confirm,
+        cibo:inspect,
+        cibo:look_for,
+        cibo:measure,
+        cibo:monitor,
+        cibo:probe,
+        cibo:test,
+        cibo:test_with_fork,
+        cibo:test_with_knife,
+        cibo:verify,
+        cibo:weigh ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:lower_bound,
+        cibo:target_property,
+        cibo:upper_bound ;
+    cibo:REQUIRED_PARAM cibo:lower_bound,
+        cibo:target_property,
+        cibo:upper_bound ;
+    cibo:TOOL_ALLOWED cibo:MeasuringTool,
+        cibo:None,
+        cibo:ThermometerTool ;
+    cibo:CONT_ALLOWED cibo:BakingDishContainer,
+        cibo:BakingTrayContainer,
+        cibo:BlenderJarContainer,
+        cibo:CuttingBoardSurface,
+        cibo:FryerContainer,
+        cibo:MixingBowlContainer,
+        cibo:OvenChamberContainer,
+        cibo:PanContainer,
+        cibo:PlateContainer,
+        cibo:PotContainer,
+        cibo:SaucepanContainer,
+        cibo:SteamerContainer,
+        cibo:StrainerContainer,
+        cibo:WorkspaceSurface ;
+    cibo:hasInvariantExpression cibo:CS016_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS016_OutputRuleExpression .
+
+cibo:CS017 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:break,
+        cibo:break_apart,
+        cibo:break_egg,
+        cibo:crack,
+        cibo:crack_egg,
+        cibo:open,
+        cibo:open_shell,
+        cibo:snap,
+        cibo:split,
+        cibo:split_shell ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:approach_angle_deg,
+        cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:linear_speed_cm_s ;
+    cibo:REQUIRED_PARAM cibo:approach_angle_deg,
+        cibo:contact_depth_mm,
+        cibo:contact_force_N,
+        cibo:linear_speed_cm_s ;
+    cibo:TOOL_ALLOWED cibo:CrusherTool,
+        cibo:KnifeTool,
+        cibo:RobotGripperTool ;
+    cibo:CONT_ALLOWED cibo:MixingBowlContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:mass_g,
+        cibo:opening_width_mm,
+        cibo:physical_form,
+        cibo:piece_count ;
+    cibo:hasInvariantExpression cibo:CS017_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS017_OutputRuleExpression .
+
+cibo:CS018 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:apply_coating,
+        cibo:baste,
+        cibo:brush,
+        cibo:butter,
+        cibo:coat,
+        cibo:cover_surface_with,
+        cibo:frost,
+        cibo:glaze,
+        cibo:grease,
+        cibo:ice,
+        cibo:oil,
+        cibo:paint,
+        cibo:rub,
+        cibo:smear,
+        cibo:spread ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Mixture,
+        cibo:Solid ;
+    cibo:PARAM_SCHEMA cibo:contact_depth_mm,
+        cibo:linear_speed_cm_s,
+        cibo:path_length_cm,
+        cibo:payload_volume_ml ;
+    cibo:REQUIRED_PARAM cibo:linear_speed_cm_s,
+        cibo:path_length_cm,
+        cibo:payload_volume_ml ;
+    cibo:TOOL_ALLOWED cibo:BrushTool,
+        cibo:SpatulaTool,
+        cibo:SpoonTool ;
+    cibo:CONT_ALLOWED cibo:BakingTrayContainer,
+        cibo:MixingBowlContainer,
+        cibo:PlateContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:coating_area_cm2,
+        cibo:coating_thickness_mm,
+        cibo:mass_g,
+        cibo:physical_form ;
+    cibo:hasInvariantExpression cibo:CS018_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS018_OutputRuleExpression .
+
+cibo:CS019 a cibo:CookingSkillProfile,
+        cibo:FunctionSymbol ;
+    cibo:HV_ALLOWED cibo:dispense,
+        cibo:extrude,
+        cibo:extrude_through_nozzle,
+        cibo:fill_cavity,
+        cibo:inject,
+        cibo:inject_into,
+        cibo:pipe,
+        cibo:pipe_into,
+        cibo:press_out,
+        cibo:squeeze,
+        cibo:squeeze_out,
+        cibo:squirt,
+        cibo:stuff ;
+    cibo:TARGET_REQUIREMENT cibo:IngredientContainer ;
+    cibo:PHYS_ALLOWED cibo:Liquid,
+        cibo:Mixture ;
+    cibo:PARAM_SCHEMA cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm,
+        cibo:payload_volume_ml,
+        cibo:trajectory_type ;
+    cibo:REQUIRED_PARAM cibo:duration_s,
+        cibo:linear_speed_cm_s,
+        cibo:outlet_diameter_mm,
+        cibo:payload_volume_ml ;
+    cibo:TOOL_ALLOWED cibo:LadleTool,
+        cibo:MeasuringTool,
+        cibo:SpoonTool ;
+    cibo:CONT_ALLOWED cibo:BakingTrayContainer,
+        cibo:MixingBowlContainer,
+        cibo:PlateContainer,
+        cibo:WorkspaceSurface ;
+    cibo:AFFECT_IP cibo:length_mm,
+        cibo:physical_form,
+        cibo:volume_ml,
+        cibo:width_mm ;
+    cibo:AFFECT_CP cibo:container_contents_volume_ml ;
+    cibo:hasInvariantExpression cibo:CS019_InvariantExpression ;
+    cibo:hasOutputRuleExpression cibo:CS019_OutputRuleExpression .
+
+cibo:ContainerOutputProperty a owl:Class ;
+    owl:oneOf ( cibo:container_contents_mass_g cibo:container_contents_volume_ml cibo:container_position_cm cibo:container_temperature_C cibo:lid_gap_cm ) .
+
+cibo:IngredientOnly a cibo:TargetRequirement .
+
+cibo:ObjectIdentityAssignment a owl:Class .
+
+cibo:PlateContainer a cibo:ContainerClass .
+
+cibo:StrainerContainer a cibo:ContainerClass .
+
+cibo:trajectory_type a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_trajectory_type .
+
+cibo:BakingTrayContainer a cibo:ContainerClass .
+
+cibo:CuttingBoardSurface a cibo:ContainerClass .
+
+cibo:Liquid a cibo:PhysicalCategory .
+
+cibo:PotContainer a cibo:ContainerClass .
+
+cibo:RobotGripperTool a cibo:ToolClass .
+
+cibo:SaucepanContainer a cibo:ContainerClass .
+
+cibo:container_temperature_C a cibo:ContainerOutputProperty .
+
+cibo:temperature_C a cibo:IngredientOutputProperty .
+
+cibo:ObjectVariable a owl:Class .
+
+cibo:control_mode a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_control_mode .
+
+cibo:DOM a cibo:FunctionSymbol .
+
+cibo:DOM_THETA_J a cibo:ObjectVariable .
+
+cibo:repetition_count a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_repetition_count .
+
+cibo:IngredientContainer a cibo:TargetRequirement .
+
+cibo:path_spacing_mm a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_path_spacing_mm .
+
+cibo:MEMBER_OF a cibo:Operator .
+
+cibo:PLUS a cibo:Operator .
+
+cibo:ambient_temperature_C a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_ambient_temperature_C .
+
+cibo:contact_force_N a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_contact_force_N .
+
+cibo:ContainerClass a owl:Class ;
+    owl:oneOf ( cibo:PanContainer cibo:PotContainer cibo:SaucepanContainer cibo:FryerContainer cibo:BakingTrayContainer cibo:BakingDishContainer cibo:OvenChamberContainer cibo:SteamerContainer cibo:MixingBowlContainer cibo:BlenderJarContainer cibo:CuttingBoardSurface cibo:WorkspaceSurface cibo:StrainerContainer cibo:PlateContainer ) .
+
+cibo:surface_removed_mass_g a cibo:IngredientOutputProperty .
+
+cibo:MixingBowlContainer a cibo:ContainerClass .
+
+cibo:Mixture a cibo:PhysicalCategory .
+
+cibo:ValidationPredicate a owl:Class .
+
+cibo:path_length_cm a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_path_length_cm .
+
+cibo:piece_count a cibo:IngredientOutputProperty .
+
+cibo:target_temperature_C a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_target_temperature_C .
+
+cibo:Operator a owl:Class .
+
+cibo:Solid a cibo:PhysicalCategory .
+
+cibo:WorkspaceSurface a cibo:ContainerClass .
+
+cibo:payload_mass_g a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_payload_mass_g .
+
+cibo:NumericDomain a owl:Class .
+
+cibo:OUTPUT_RULE a cibo:FunctionSymbol,
+        owl:DatatypeProperty ;
+    rdfs:domain cibo:CookingSkillProfile ;
+    rdfs:range xsd:string .
+
+cibo:TOOL_J a cibo:ObjectVariable .
+
+cibo:ToolClass a owl:Class ;
+    owl:oneOf ( cibo:RobotGripperTool cibo:SpoonTool cibo:LadleTool cibo:MeasuringTool cibo:TongsTool cibo:StrainerTool cibo:SpatulaTool cibo:ThermometerTool cibo:WhiskTool cibo:BlenderTool cibo:MixerTool cibo:KnifeTool cibo:PeelerTool cibo:GraterTool cibo:CrusherTool cibo:MasherTool cibo:RollingPinTool cibo:BrushTool ) .
+
+cibo:ContainerPropertyAssignment a owl:Class .
+
+cibo:contact_depth_mm a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_contact_depth_mm .
+
+cibo:length_mm a cibo:IngredientOutputProperty .
+
+cibo:outlet_diameter_mm a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_outlet_diameter_mm .
+
+cibo:IngredientOutputProperty a owl:Class ;
+    owl:oneOf ( cibo:area_cm2 cibo:coating_area_cm2 cibo:coating_thickness_mm cibo:color_L cibo:color_a cibo:color_b cibo:height_mm cibo:length_mm cibo:mass_g cibo:opening_width_mm cibo:peeled_area_cm2 cibo:physical_form cibo:piece_count cibo:position_cm cibo:surface_removed_mass_g cibo:temperature_C cibo:volume_ml cibo:width_mm ) .
+
+cibo:InvariantExpression a owl:Class .
+
+cibo:OutputRuleExpression a owl:Class .
+
+cibo:height_mm a cibo:IngredientOutputProperty .
+
+cibo:width_mm a cibo:IngredientOutputProperty .
+
+cibo:LESS_OR_EQUAL a cibo:Operator .
+
+cibo:duration_s a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_duration_s .
+
+cibo:ParameterDomain a owl:Class .
+
+cibo:container_contents_mass_g a cibo:ContainerOutputProperty .
+
+cibo:Parameter a owl:Class ;
+    owl:oneOf ( cibo:airflow_speed_cm_s cibo:ambient_temperature_C cibo:approach_angle_deg cibo:contact_depth_mm cibo:contact_force_N cibo:control_mode cibo:duration_s cibo:environment_type cibo:heat_transfer_mode cibo:lid_gap_cm cibo:linear_speed_cm_s cibo:lower_bound cibo:outlet_diameter_mm cibo:path_length_cm cibo:path_spacing_mm cibo:payload_mass_g cibo:payload_volume_ml cibo:ramp_rate_C_per_min cibo:repetition_count cibo:target_property cibo:target_temperature_C cibo:trajectory_type cibo:upper_bound ) .
+
+cibo:linear_speed_cm_s a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_linear_speed_cm_s .
+
+cibo:container_contents_volume_ml a cibo:ContainerOutputProperty .
+
+cibo:CookingSkillProfile a owl:Class ;
+    owl:oneOf ( cibo:CS001 cibo:CS002 cibo:CS003 cibo:CS004 cibo:CS005 cibo:CS006 cibo:CS007 cibo:CS008 cibo:CS009 cibo:CS010 cibo:CS011 cibo:CS012 cibo:CS013 cibo:CS014 cibo:CS015 cibo:CS016 cibo:CS017 cibo:CS018 cibo:CS019 ) .
+
+cibo:volume_ml a cibo:IngredientOutputProperty .
+
+cibo:PARAM_DOMAIN_VALIDATE a cibo:FunctionSymbol,
+        cibo:ValidationPredicate .
+
+cibo:payload_volume_ml a cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_payload_volume_ml .
+
+cibo:lid_gap_cm a cibo:ContainerOutputProperty,
+        cibo:Parameter ;
+    cibo:PARAM_DOMAIN cibo:Domain_lid_gap_cm .
+
+cibo:IN_CONT_J a cibo:ObjectVariable .
+
+cibo:CONT_J a cibo:ObjectVariable .
+
+cibo:EQUALS a cibo:Operator .
+
+cibo:ConstraintAtom a owl:Class .
+
+cibo:OUT_CONT_J a cibo:ObjectVariable .
+
+cibo:physical_form a cibo:IngredientOutputProperty .
+
+cibo:AND a cibo:Operator .
+
+cibo:IngredientPropertyAssignment a owl:Class .
+
+cibo:FunctionSymbol a owl:Class .
+
+cibo:mass_g a cibo:IngredientOutputProperty .
+
+cibo:IN_ING_J a cibo:ObjectVariable .
+
+cibo:VAL a cibo:FunctionSymbol .
+
+cibo:PropertyAssignment a owl:Class .
+
+cibo:THETA_J a cibo:ObjectVariable .
+
+cibo:OUT_ING_J a cibo:ObjectVariable .
+
+cibo:HumanCookingVerb a owl:Class ;
+    owl:oneOf ( cibo:add cibo:aerate cibo:apply_coating cibo:bake cibo:barbecue cibo:baste cibo:beat cibo:blanch cibo:blend cibo:boil cibo:break cibo:break_apart cibo:break_egg cibo:bring_to_a_boil cibo:bring_to_room_temperature cibo:broil cibo:brown cibo:bruise cibo:brush cibo:butter cibo:butterfly cibo:caramelize cibo:carve cibo:char cibo:check cibo:check_doneness cibo:check_temperature cibo:chill cibo:chop cibo:clean cibo:close cibo:coat cibo:cold_shock cibo:combine cibo:combine_with cibo:confirm cibo:cook cibo:cool cibo:cool_down cibo:cover cibo:cover_surface_with cibo:crack cibo:crack_egg cibo:cream cibo:crush cibo:cube cibo:cut cibo:cut_into_pieces cibo:decant cibo:deep_fry cibo:deposit cibo:develop_dough cibo:dice cibo:discard cibo:dispense cibo:drain cibo:drizzle cibo:drop cibo:dust cibo:emulsify cibo:extract cibo:extrude cibo:extrude_through_nozzle cibo:ferment cibo:fill cibo:fill_cavity cibo:filter cibo:finely_grate cibo:flatten cibo:flatten_by_pressing cibo:fold cibo:fold_dough cibo:form cibo:form_into cibo:freeze cibo:frost cibo:fry cibo:glaze cibo:grate cibo:grease cibo:grill cibo:grind cibo:halve cibo:heat cibo:hold cibo:homogenize cibo:husk cibo:ice cibo:incorporate cibo:infuse cibo:inject cibo:inject_into cibo:inspect cibo:julienne cibo:knead cibo:ladle_in cibo:ladle_out cibo:leave cibo:leave_to_cool cibo:let_cool cibo:let_sit cibo:let_stand cibo:lid cibo:lift_out cibo:load cibo:look_for cibo:loosely_cover cibo:make_balls cibo:marinate cibo:mash cibo:massage_dough cibo:measure cibo:melt cibo:microplane cibo:mince cibo:mix cibo:mold cibo:monitor cibo:move_into cibo:oil cibo:open cibo:open_shell cibo:paint cibo:pan_fry cibo:parboil cibo:pare cibo:pat cibo:peel cibo:pick_out cibo:pipe cibo:pipe_into cibo:place cibo:place_lid_on cibo:poach cibo:pound cibo:pour cibo:pour_off cibo:pour_off_liquid cibo:press cibo:press_flat cibo:press_out cibo:probe cibo:proof cibo:pulverize cibo:punch_down cibo:puree_by_pressing cibo:put cibo:quarter cibo:rasp cibo:reduce cibo:refresh cibo:refrigerate cibo:reheat cibo:remove cibo:remove_excess_liquid cibo:remove_lid cibo:remove_outer_layer cibo:remove_peel cibo:remove_skin cibo:reserve cibo:rest cibo:rest_until_cool cibo:rinse cibo:rinse_off cibo:rinse_under_water cibo:rise cibo:roast cibo:roll cibo:roll_out cibo:rub cibo:saute cibo:scald cibo:scatter cibo:scoop_out cibo:score cibo:scrape cibo:scrub cibo:seal cibo:sear cibo:season cibo:segment cibo:separate cibo:set cibo:set_aside cibo:shake cibo:shape cibo:shape_into cibo:shave cibo:sheet cibo:shred cibo:sieve cibo:sift cibo:simmer cibo:skin cibo:slice cibo:slit cibo:smash cibo:smear cibo:snap cibo:soak cibo:soak_briefly cibo:split cibo:split_shell cibo:spoon_in cibo:spoon_out cibo:spread cibo:sprinkle cibo:squeeze cibo:squeeze_out cibo:squeeze_out_liquid cibo:squirt cibo:steam cibo:steep cibo:stir cibo:stir_fry cibo:strain cibo:stretch cibo:stretch_fold cibo:strew cibo:strip cibo:stuff cibo:swirl cibo:take_from cibo:take_out cibo:test cibo:test_with_fork cibo:test_with_knife cibo:tip_in cibo:toast cibo:toss cibo:transfer cibo:trim cibo:uncover cibo:unseal cibo:unwrap cibo:verify cibo:wait cibo:warm cibo:wash cibo:wash_off cibo:weigh cibo:whip cibo:whisk cibo:work_dough cibo:wrap cibo:wring_out cibo:zest ) .
+
+_:N3e0e3ad3af5246e49408e3a9b4237c42 rdf:first cibo:OutputRuleExpression ;
+    rdf:rest ( cibo:ConstraintAtom cibo:PropertyAssignment ) .
+
+_:N556b55b1955d4d9ba9eb2ee5ff84ad37 rdf:first cibo:InvariantExpression ;
+    rdf:rest _:N3e0e3ad3af5246e49408e3a9b4237c42 .
+
+_:N20534effc930443ab45c00ce69b9cd65 a owl:Class ;
+    owl:unionOf _:N556b55b1955d4d9ba9eb2ee5ff84ad37 .

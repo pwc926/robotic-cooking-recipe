@@ -1,0 +1,83 @@
+[METADATA_BEGIN]
+[RECIPE_ID] R2016072517
+[RECIPE_NAME] Brochettes de poulet mariné au paprika
+[DIFFICULTY] facile
+[TYPE] plat
+[SUBTYPE] NULL
+[PREPARATION_TIME] 20
+[RESTING_TIME] NULL
+[COOKING_TIME] 30
+[PRICE] NULL
+[PORTION] NULL
+[NUMBER_OF_INGREDIENTS] 11
+[NUMBER_OF_PREP_STEPS] 4
+[AUTHOR] NULL
+[SOURCE] NULL
+[PHOTO_AUTHOR] NULL
+[METADATA_END]
+
+[SECTION_INGREDIENTS_BEGIN]
+[INGREDIENT] [INGREDIENT_ID] I001 [INGREDIENT_SLOT] 1 [NAME] blanc de poulet [BRAND] NULL [PROPERTY] NULL [QUANTITY] 600 [UNIT] g
+[INGREDIENT] [INGREDIENT_ID] I002 [INGREDIENT_SLOT] 2 [NAME] paprika [BRAND] NULL [PROPERTY] NULL [QUANTITY] 1 [UNIT] cuillère à soupe
+[INGREDIENT] [INGREDIENT_ID] I003 [INGREDIENT_SLOT] 3 [NAME] ail [BRAND] NULL [PROPERTY] NULL [QUANTITY] 2 [UNIT] gousse
+[INGREDIENT] [INGREDIENT_ID] I004 [INGREDIENT_SLOT] 4 [NAME] huile d'olive [BRAND] NULL [PROPERTY] NULL [QUANTITY] 2 [UNIT] cuillère à soupe
+[INGREDIENT] [INGREDIENT_ID] I005 [INGREDIENT_SLOT] 5 [NAME] sel [BRAND] NULL [PROPERTY] NULL [QUANTITY] NULL [UNIT] NULL
+[INGREDIENT] [INGREDIENT_ID] I006 [INGREDIENT_SLOT] 6 [NAME] poivre [BRAND] NULL [PROPERTY] NULL [QUANTITY] NULL [UNIT] NULL
+[INGREDIENT] [INGREDIENT_ID] I007 [INGREDIENT_SLOT] 7 [NAME] poivron jaune [BRAND] NULL [PROPERTY] NULL [QUANTITY] 2 [UNIT] unité
+[INGREDIENT] [INGREDIENT_ID] I008 [INGREDIENT_SLOT] 8 [NAME] poivron rouge [BRAND] NULL [PROPERTY] NULL [QUANTITY] 2 [UNIT] unité
+[INGREDIENT] [INGREDIENT_ID] I009 [INGREDIENT_SLOT] 9 [NAME] ail [BRAND] NULL [PROPERTY] NULL [QUANTITY] 4 [UNIT] gousse
+[INGREDIENT] [INGREDIENT_ID] I010 [INGREDIENT_SLOT] 10 [NAME] anchoix [BRAND] NULL [PROPERTY] NULL [QUANTITY] 6 [UNIT] filet
+[INGREDIENT] [INGREDIENT_ID] I011 [INGREDIENT_SLOT] 11 [NAME] huile d'olive [BRAND] NULL [PROPERTY] NULL [QUANTITY] 1 [UNIT] dl
+[SECTION_INGREDIENTS_END]
+
+[SECTION_STEPS_BEGIN]
+[STEP] [STEP_ID] S001 [STEP_NUMBER] 1 [STEP_TEXT] Préparation des poivrons. Essuyer les poivrons, les poser sous le gril d’un four ou d’un barbecue, laisser griller 15 à 20 minutes environ en les tournant souvent, jusqu’à ce que la peau noircisse légèrement ; les mettre dans un saladier, couvrir et laisser refroidir.
+
+[OPERATION] [OPERATION_ID] OP001 [STEP_ID] S001 [RANK] 1 [VERB] Essuyer [PHRASE] Essuyer les poivrons [TARGET_IDS] I007, I008 [OBJECT] poivrons [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] essuyés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP002 [STEP_ID] S001 [RANK] 2 [VERB] Poser [PHRASE] les poser sous le gril d’un four ou d’un barbecue [TARGET_IDS] I007, I008 [OBJECT] poivrons [TOOL] gril du four ou barbecue [MODIFIER] sous le gril [RESULT_STATE] placés sous le gril [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP003 [STEP_ID] S001 [RANK] 3 [VERB] Laisser griller [PHRASE] laisser griller 15 à 20 minutes environ [TARGET_IDS] I007, I008 [OBJECT] poivrons [TOOL] gril du four ou barbecue [MODIFIER] 15 à 20 minutes environ [RESULT_STATE] grillés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP004 [STEP_ID] S001 [RANK] 4 [VERB] Tourner [PHRASE] en les tournant souvent [TARGET_IDS] I007, I008 [OBJECT] poivrons [TOOL] NULL [MODIFIER] souvent [RESULT_STATE] uniformément grillés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP005 [STEP_ID] S001 [RANK] 5 [VERB] Noircir [PHRASE] jusqu’à ce que la peau noircisse légèrement [TARGET_IDS] I007, I008 [OBJECT] peau des poivrons [TOOL] gril du four ou barbecue [MODIFIER] légèrement [RESULT_STATE] peau légèrement noircie [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP006 [STEP_ID] S001 [RANK] 6 [VERB] Mettre [PHRASE] les mettre dans un saladier [TARGET_IDS] I007, I008 [OBJECT] poivrons grillés [TOOL] NULL [MODIFIER] dans un saladier [RESULT_STATE] placés dans un saladier [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP007 [STEP_ID] S001 [RANK] 7 [VERB] Couvrir [PHRASE] couvrir [TARGET_IDS] I007, I008 [OBJECT] saladier contenant les poivrons [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] couvert [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP008 [STEP_ID] S001 [RANK] 8 [VERB] Laisser refroidir [PHRASE] laisser refroidir [TARGET_IDS] I007, I008 [OBJECT] poivrons grillés [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] refroidis [UNLISTED_INGREDIENTS] NULL
+
+[STEP] [STEP_ID] S002 [STEP_NUMBER] 2 [STEP_TEXT] Préparation des blancs de poulet. Verser l’huile dans un saladier, ajouter le paprika, les deux gousses d’ail passées au presse-ail, et mélanger ; couper les blancs de poulet en cubes de 2 cm, les mettre dans le saladier, saler, mélanger et laisser mariner 1/2 heure.
+
+[OPERATION] [OPERATION_ID] OP009 [STEP_ID] S002 [RANK] 1 [VERB] Verser [PHRASE] Verser l’huile dans un saladier [TARGET_IDS] I004 [OBJECT] huile d'olive [TOOL] NULL [MODIFIER] dans un saladier [RESULT_STATE] huile versée [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP010 [STEP_ID] S002 [RANK] 2 [VERB] Ajouter [PHRASE] ajouter le paprika [TARGET_IDS] I002 [OBJECT] paprika [TOOL] NULL [MODIFIER] dans le saladier [RESULT_STATE] paprika ajouté [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP011 [STEP_ID] S002 [RANK] 3 [VERB] Passer [PHRASE] les deux gousses d’ail passées au presse-ail [TARGET_IDS] I003 [OBJECT] deux gousses d’ail [TOOL] presse-ail [MODIFIER] NULL [RESULT_STATE] ail pressé [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP012 [STEP_ID] S002 [RANK] 4 [VERB] Ajouter [PHRASE] ajouter les deux gousses d’ail passées au presse-ail [TARGET_IDS] I003 [OBJECT] ail pressé [TOOL] NULL [MODIFIER] dans le saladier [RESULT_STATE] ail ajouté [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP013 [STEP_ID] S002 [RANK] 5 [VERB] Mélanger [PHRASE] mélanger [TARGET_IDS] I002, I003, I004 [OBJECT] huile, paprika et ail [TOOL] NULL [MODIFIER] dans le saladier [RESULT_STATE] mélange homogène [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP014 [STEP_ID] S002 [RANK] 6 [VERB] Couper [PHRASE] couper les blancs de poulet en cubes de 2 cm [TARGET_IDS] I001 [OBJECT] blancs de poulet [TOOL] couteau [MODIFIER] en cubes de 2 cm [RESULT_STATE] coupés en cubes [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP015 [STEP_ID] S002 [RANK] 7 [VERB] Mettre [PHRASE] les mettre dans le saladier [TARGET_IDS] I001 [OBJECT] cubes de poulet [TOOL] NULL [MODIFIER] dans le saladier [RESULT_STATE] poulet placé dans la marinade [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP016 [STEP_ID] S002 [RANK] 8 [VERB] Saler [PHRASE] saler [TARGET_IDS] I001, I005 [OBJECT] poulet [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] salé [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP017 [STEP_ID] S002 [RANK] 9 [VERB] Mélanger [PHRASE] mélanger [TARGET_IDS] I001, I002, I003, I004, I005 [OBJECT] poulet et marinade [TOOL] NULL [MODIFIER] dans le saladier [RESULT_STATE] poulet enrobé [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP018 [STEP_ID] S002 [RANK] 10 [VERB] Laisser mariner [PHRASE] laisser mariner 1/2 heure [TARGET_IDS] I001, I002, I003, I004, I005 [OBJECT] poulet enrobé de marinade [TOOL] NULL [MODIFIER] 1/2 heure [RESULT_STATE] mariné [UNLISTED_INGREDIENTS] NULL
+
+[STEP] [STEP_ID] S003 [STEP_NUMBER] 3 [STEP_TEXT] Préparation des poivrons. Pendant ce temps, peler les quatre gousses d’ail, les couper en fines lamelles, les mettre dans une terrine, ajouter les filets d’anchois coupés en petits morceaux, verser l’huile et mélanger. Peler les poivrons grillés, éliminer les pédoncules et les graines, couper la pulpe en lamelles de 1 cm, les mettre dans la terrine contenant l’ail et les anchois, poivrer, mélanger et réserver au frais.
+
+[OPERATION] [OPERATION_ID] OP019 [STEP_ID] S003 [RANK] 1 [VERB] Peler [PHRASE] peler les quatre gousses d’ail [TARGET_IDS] I009 [OBJECT] quatre gousses d’ail [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] pelées [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP020 [STEP_ID] S003 [RANK] 2 [VERB] Couper [PHRASE] les couper en fines lamelles [TARGET_IDS] I009 [OBJECT] gousses d’ail pelées [TOOL] couteau [MODIFIER] en fines lamelles [RESULT_STATE] ail coupé en lamelles [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP021 [STEP_ID] S003 [RANK] 3 [VERB] Mettre [PHRASE] les mettre dans une terrine [TARGET_IDS] I009 [OBJECT] lamelles d’ail [TOOL] NULL [MODIFIER] dans une terrine [RESULT_STATE] ail placé dans une terrine [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP022 [STEP_ID] S003 [RANK] 4 [VERB] Couper [PHRASE] les filets d’anchois coupés en petits morceaux [TARGET_IDS] I010 [OBJECT] filets d’anchois [TOOL] couteau [MODIFIER] en petits morceaux [RESULT_STATE] anchois coupés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP023 [STEP_ID] S003 [RANK] 5 [VERB] Ajouter [PHRASE] ajouter les filets d’anchois coupés en petits morceaux [TARGET_IDS] I010 [OBJECT] morceaux d’anchois [TOOL] NULL [MODIFIER] dans la terrine [RESULT_STATE] anchois ajoutés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP024 [STEP_ID] S003 [RANK] 6 [VERB] Verser [PHRASE] verser l’huile [TARGET_IDS] I011 [OBJECT] huile d'olive [TOOL] NULL [MODIFIER] dans la terrine [RESULT_STATE] huile versée [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP025 [STEP_ID] S003 [RANK] 7 [VERB] Mélanger [PHRASE] mélanger [TARGET_IDS] I009, I010, I011 [OBJECT] ail, anchois et huile [TOOL] NULL [MODIFIER] dans la terrine [RESULT_STATE] mélangé [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP026 [STEP_ID] S003 [RANK] 8 [VERB] Peler [PHRASE] Peler les poivrons grillés [TARGET_IDS] I007, I008 [OBJECT] poivrons grillés [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] pelés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP027 [STEP_ID] S003 [RANK] 9 [VERB] Éliminer [PHRASE] éliminer les pédoncules et les graines [TARGET_IDS] I007, I008 [OBJECT] pédoncules et graines des poivrons [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] pédoncules et graines éliminés [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP028 [STEP_ID] S003 [RANK] 10 [VERB] Couper [PHRASE] couper la pulpe en lamelles de 1 cm [TARGET_IDS] I007, I008 [OBJECT] pulpe des poivrons [TOOL] couteau [MODIFIER] en lamelles de 1 cm [RESULT_STATE] poivrons coupés en lamelles [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP029 [STEP_ID] S003 [RANK] 11 [VERB] Mettre [PHRASE] les mettre dans la terrine contenant l’ail et les anchois [TARGET_IDS] I007, I008, I009, I010, I011 [OBJECT] lamelles de poivrons [TOOL] NULL [MODIFIER] dans la terrine contenant l’ail et les anchois [RESULT_STATE] poivrons ajoutés à la terrine [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP030 [STEP_ID] S003 [RANK] 12 [VERB] Poivrer [PHRASE] poivrer [TARGET_IDS] I006, I007, I008, I009, I010, I011 [OBJECT] contenu de la terrine [TOOL] NULL [MODIFIER] NULL [RESULT_STATE] poivré [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP031 [STEP_ID] S003 [RANK] 13 [VERB] Mélanger [PHRASE] mélanger [TARGET_IDS] I006, I007, I008, I009, I010, I011 [OBJECT] poivrons, ail, anchois, huile et poivre [TOOL] NULL [MODIFIER] dans la terrine [RESULT_STATE] mélangé [UNLISTED_INGREDIENTS] NULL
+[OPERATION] [OPERATION_ID] OP032 [STEP_ID] S003 [RANK] 14 [VERB] Réserver [PHRASE] réserver au frais [TARGET_IDS] I006, I007, I008, I009, I010, I011 [OBJECT] préparation de poivrons [TOOL] NULL [MODIFIER] au frais [RESULT_STATE] réservé au frais [UNLISTED_INGREDIENTS] NULL
+
+[STEP] [STEP_ID] S004 [STEP_NUMBER] 4 [STEP_TEXT] Préparation des brochettes.Effeuiller les brins de romarin en laissant les feuilles du sommet, enfiler les brochettes chaudes, accompagnées des poivrons froids.
+
+[OPERATION] [OPERATION_ID] OP033 [STEP_ID] S004 [RANK] 1 [VERB] Effeuiller [PHRASE] Effeuiller les brins de romarin en laissant les feuilles du sommet [TARGET_IDS] NULL [OBJECT] brins de romarin [TOOL] NULL [MODIFIER] en laissant les feuilles du sommet [RESULT_STATE] romarin effeuillé [UNLISTED_INGREDIENTS] brins de romarin
+[OPERATION] [OPERATION_ID] OP034 [STEP_ID] S004 [RANK] 2 [VERB] Enfiler [PHRASE] enfiler les brochettes chaudes [TARGET_IDS] I001 [OBJECT] morceaux de poulet marinés [TOOL] brins de romarin [MODIFIER] sur les brins de romarin [RESULT_STATE] brochettes formées [UNLISTED_INGREDIENTS] brins de romarin
+[OPERATION] [OPERATION_ID] OP035 [STEP_ID] S004 [RANK] 3 [VERB] Accompagner [PHRASE] accompagnées des poivrons froids [TARGET_IDS] I007, I008 [OBJECT] brochettes chaudes [TOOL] NULL [MODIFIER] avec les poivrons froids [RESULT_STATE] brochettes accompagnées de poivrons [UNLISTED_INGREDIENTS] NULL
+
+[SECTION_STEPS_END]
+
+[RECIPE_END]

@@ -1,0 +1,18 @@
+{
+  "base_model": "Qwen/Qwen3-0.6B",
+  "adapter_dir": "outputs/qwen3_06b_cibolingua_4k_lora_len5120s_ep2",
+  "test_file": "data/test.jsonl",
+  "output_file": "test_results/qwen3_06b_cibolingua_4k_test_outputs.jsonl",
+  "total_samples_in_file": 400,
+  "generated_samples": 400,
+  "skipped_samples": 0,
+  "error_samples": 0,
+  "structure_pass_count": 400,
+  "structure_pass_rate": 1.0,
+  "reference_samples": 400,
+  "normalized_exact_match_count": 397,
+  "normalized_exact_match_rate": 0.9925,
+  "total_generation_seconds": 240385.228,
+  "average_generation_seconds": 600.963,
+  "cpu_threads": 64
+}

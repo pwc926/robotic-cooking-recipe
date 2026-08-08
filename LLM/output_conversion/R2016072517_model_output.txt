@@ -1,0 +1,959 @@
+CIBOLINGUA_EXECUTION_PLAN {
+  PLAN_ID = "R2016072517"
+  RECIPE_ID = "R2016072517"
+  LANGUAGE = "French"
+
+  INGREDIENTS = {
+    ING_1 = <slot=1, name="blanc de poulet", quantity=600, unit="g", physical_form=Solid>
+    ING_2 = <slot=2, name="paprika", quantity=1, unit="cuillère à soupe", physical_form=Solid>
+    ING_3 = <slot=3, name="ail", quantity=2, unit="gousse", physical_form=Solid>
+    ING_4 = <slot=4, name="huile d'olive", quantity=2, unit="cuillère à soupe", physical_form=Liquid>
+    ING_5 = <slot=5, name="sel", quantity=NULL, unit="NULL", physical_form=Solid>
+    ING_6 = <slot=6, name="poivre", quantity=NULL, unit="NULL", physical_form=Solid>
+    ING_7 = <slot=7, name="poivron jaune", quantity=2, unit="unité", physical_form=Solid>
+    ING_8 = <slot=8, name="poivron rouge", quantity=2, unit="unité", physical_form=Solid>
+    ING_9 = <slot=9, name="ail", quantity=4, unit="gousse", physical_form=Solid>
+    ING_10 = <slot=10, name="anchoix", quantity=6, unit="filet", physical_form=Solid>
+    ING_11 = <slot=11, name="huile d'olive", quantity=1, unit="dl", physical_form=Liquid>
+  }
+
+  RESOURCES = {
+    TOOL = {
+      RobotGripperTool
+      None
+      MeasuringTool
+      SpoonTool
+      CrusherTool
+      KnifeTool
+    }
+
+    CONTAINER = {
+      WorkspaceSurface
+      OvenChamberContainer
+      MixingBowlContainer
+      CuttingBoardSurface
+      PlateContainer
+    }
+  }
+
+  EP = <A_1, A_2, A_3, A_4, A_5, A_6, A_7, A_8, A_9, A_10, A_11, A_12, A_13, A_14, A_15, A_16, A_17, A_18, A_19, A_20, A_21, A_22, A_23, A_24, A_25, A_26, A_27, A_28, A_29, A_30, A_31, A_32, A_33, A_34, A_35>
+
+  A_1 {
+ OPERATION_ID = "OP001"
+ CS_1 = CS013
+ CS_NAME_1 = "RinseWash"
+ TREQ_1 = TARGET_REQUIREMENT(CS_1)
+
+ IN_ING_1 = {ING_7, ING_8}
+ IN_CONT_1 = WorkspaceSurface
+ TOOL_1 = RobotGripperTool
+ CONT_1 = WorkspaceSurface
+
+ THETA_1 = {
+ payload_volume_ml = 0
+ linear_speed_cm_s = 10
+ duration_s = 30
+ }
+
+ A_1 = CS_1(
+ IN_ING_1,
+ IN_CONT_1,
+ THETA_1,
+ TOOL_1,
+ CONT_1
+ ) -> <OUT_ING_1, OUT_CONT_1>
+ }
+
+A_2 {
+ OPERATION_ID = "OP002"
+ CS_2 = CS001
+ CS_NAME_2 = "TransferToTarget"
+ TREQ_2 = TARGET_REQUIREMENT(CS_2)
+
+ IN_ING_2 = {OUT_ING_1}
+ IN_CONT_2 = OUT_CONT_1
+ TOOL_2 = RobotGripperTool
+ CONT_2 = OvenChamberContainer
+
+ THETA_2 = {
+ path_length_cm = 40
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_2 = CS_2(
+ IN_ING_2,
+ IN_CONT_2,
+ THETA_2,
+ TOOL_2,
+ CONT_2
+ ) -> <OUT_ING_2, OUT_CONT_2>
+ }
+
+A_3 {
+ OPERATION_ID = "OP003"
+ CS_3 = CS003
+ CS_NAME_3 = "HeatContainer"
+ TREQ_3 = TARGET_REQUIREMENT(CS_3)
+
+ IN_ING_3 = {OUT_ING_2}
+ IN_CONT_3 = OUT_CONT_2
+ TOOL_3 = None
+ CONT_3 = OvenChamberContainer
+
+ THETA_3 = {
+ target_temperature_C = 220
+ duration_s = 1200
+ heat_transfer_mode = radiant
+ }
+
+ A_3 = CS_3(
+ IN_ING_3,
+ IN_CONT_3,
+ THETA_3,
+ TOOL_3,
+ CONT_3
+ ) -> <OUT_ING_3, OUT_CONT_3>
+ }
+
+A_4 {
+ OPERATION_ID = "OP004"
+ CS_4 = CS001
+ CS_NAME_4 = "TransferToTarget"
+ TREQ_4 = TARGET_REQUIREMENT(CS_4)
+
+ IN_ING_4 = {OUT_ING_3}
+ IN_CONT_4 = OUT_CONT_3
+ TOOL_4 = RobotGripperTool
+ CONT_4 = OvenChamberContainer
+
+ THETA_4 = {
+ path_length_cm = 10
+ linear_speed_cm_s = 5
+ trajectory_type = arc
+ }
+
+ A_4 = CS_4(
+ IN_ING_4,
+ IN_CONT_4,
+ THETA_4,
+ TOOL_4,
+ CONT_4
+ ) -> <OUT_ING_4, OUT_CONT_4>
+ }
+
+A_5 {
+ OPERATION_ID = "OP005"
+ CS_5 = CS016
+ CS_NAME_5 = "SenseCheck"
+ TREQ_5 = TARGET_REQUIREMENT(CS_5)
+
+ IN_ING_5 = {OUT_ING_4}
+ IN_CONT_5 = OUT_CONT_4
+ TOOL_5 = None
+ CONT_5 = OvenChamberContainer
+
+ THETA_5 = {
+ target_property = color_Lab
+ lower_bound = 0
+ upper_bound = 60
+ }
+
+ A_5 = CS_5(
+ IN_ING_5,
+ IN_CONT_5,
+ THETA_5,
+ TOOL_5,
+ CONT_5
+ ) -> <OUT_ING_5, OUT_CONT_5>
+ }
+
+A_6 {
+ OPERATION_ID = "OP006"
+ CS_6 = CS001
+ CS_NAME_6 = "TransferToTarget"
+ TREQ_6 = TARGET_REQUIREMENT(CS_6)
+
+ IN_ING_6 = {OUT_ING_5}
+ IN_CONT_6 = OUT_CONT_5
+ TOOL_6 = RobotGripperTool
+ CONT_6 = MixingBowlContainer
+
+ THETA_6 = {
+ path_length_cm = 40
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_6 = CS_6(
+ IN_ING_6,
+ IN_CONT_6,
+ THETA_6,
+ TOOL_6,
+ CONT_6
+ ) -> <OUT_ING_6, OUT_CONT_6>
+ }
+
+A_7 {
+ OPERATION_ID = "OP007"
+ CS_7 = CS014
+ CS_NAME_7 = "CoverContain"
+ TREQ_7 = TARGET_REQUIREMENT(CS_7)
+
+ IN_ING_7 = {}
+ IN_CONT_7 = OUT_CONT_6
+ TOOL_7 = RobotGripperTool
+ CONT_7 = MixingBowlContainer
+
+ THETA_7 = {
+ path_length_cm = 5
+ lid_gap_cm = 0
+ linear_speed_cm_s = 5
+ }
+
+ A_7 = CS_7(
+ IN_ING_7,
+ IN_CONT_7,
+ THETA_7,
+ TOOL_7,
+ CONT_7
+ ) -> <OUT_ING_7, OUT_CONT_7>
+ }
+
+A_8 {
+ OPERATION_ID = "OP008"
+ CS_8 = CS004
+ CS_NAME_8 = "CoolOrRest"
+ TREQ_8 = TARGET_REQUIREMENT(CS_8)
+
+ IN_ING_8 = {OUT_ING_6}
+ IN_CONT_8 = OUT_CONT_7
+ TOOL_8 = None
+ CONT_8 = MixingBowlContainer
+
+ THETA_8 = {
+ control_mode = passive
+ duration_s = 600
+ }
+
+ A_8 = CS_8(
+ IN_ING_8,
+ IN_CONT_8,
+ THETA_8,
+ TOOL_8,
+ CONT_8
+ ) -> <OUT_ING_8, OUT_CONT_8>
+ }
+
+A_9 {
+ OPERATION_ID = "OP009"
+ CS_9 = CS001
+ CS_NAME_9 = "TransferToTarget"
+ TREQ_9 = TARGET_REQUIREMENT(CS_9)
+
+ IN_ING_9 = {ING_4}
+ IN_CONT_9 = None
+ TOOL_9 = MeasuringTool
+ CONT_9 = MixingBowlContainer
+
+ THETA_9 = {
+ payload_volume_ml = 30
+ path_length_cm = 20
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_9 = CS_9(
+ IN_ING_9,
+ IN_CONT_9,
+ THETA_9,
+ TOOL_9,
+ CONT_9
+ ) -> <OUT_ING_9, OUT_CONT_9>
+ }
+
+A_10 {
+ OPERATION_ID = "OP010"
+ CS_10 = CS001
+ CS_NAME_10 = "TransferToTarget"
+ TREQ_10 = TARGET_REQUIREMENT(CS_10)
+
+ IN_ING_10 = {ING_2}
+ IN_CONT_10 = OUT_CONT_9
+ TOOL_10 = SpoonTool
+ CONT_10 = MixingBowlContainer
+
+ THETA_10 = {
+ payload_mass_g = 8
+ path_length_cm = 10
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_10 = CS_10(
+ IN_ING_10,
+ IN_CONT_10,
+ THETA_10,
+ TOOL_10,
+ CONT_10
+ ) -> <OUT_ING_10, OUT_CONT_10>
+ }
+
+A_11 {
+ OPERATION_ID = "OP011"
+ CS_11 = CS009
+ CS_NAME_11 = "CompressCrush"
+ TREQ_11 = TARGET_REQUIREMENT(CS_11)
+
+ IN_ING_11 = {ING_3}
+ IN_CONT_11 = WorkspaceSurface
+ TOOL_11 = CrusherTool
+ CONT_11 = WorkspaceSurface
+
+ THETA_11 = {
+ contact_force_N = 80
+ contact_depth_mm = 5
+ repetition_count = 5
+ }
+
+ A_11 = CS_11(
+ IN_ING_11,
+ IN_CONT_11,
+ THETA_11,
+ TOOL_11,
+ CONT_11
+ ) -> <OUT_ING_11, OUT_CONT_11>
+ }
+
+A_12 {
+ OPERATION_ID = "OP012"
+ CS_12 = CS001
+ CS_NAME_12 = "TransferToTarget"
+ TREQ_12 = TARGET_REQUIREMENT(CS_12)
+
+ IN_ING_12 = {OUT_ING_11}
+ IN_CONT_12 = OUT_CONT_11
+ TOOL_12 = SpoonTool
+ CONT_12 = MixingBowlContainer
+
+ THETA_12 = {
+ payload_mass_g = 10
+ path_length_cm = 15
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_12 = CS_12(
+ IN_ING_12,
+ IN_CONT_12,
+ THETA_12,
+ TOOL_12,
+ CONT_12
+ ) -> <OUT_ING_12, OUT_CONT_12>
+ }
+
+A_13 {
+ OPERATION_ID = "OP013"
+ CS_13 = CS005
+ CS_NAME_13 = "AgitateContent"
+ TREQ_13 = TARGET_REQUIREMENT(CS_13)
+
+ IN_ING_13 = {OUT_ING_9, OUT_ING_10, OUT_ING_12}
+ IN_CONT_13 = MixingBowlContainer
+ TOOL_13 = SpoonTool
+ CONT_13 = MixingBowlContainer
+
+ THETA_13 = {
+ trajectory_type = circle
+ linear_speed_cm_s = 15
+ duration_s = 30
+ }
+
+ A_13 = CS_13(
+ IN_ING_13,
+ IN_CONT_13,
+ THETA_13,
+ TOOL_13,
+ CONT_13
+ ) -> <OUT_ING_13, OUT_CONT_13>
+ }
+
+A_14 {
+ OPERATION_ID = "OP014"
+ CS_14 = CS006
+ CS_NAME_14 = "BladeCut"
+ TREQ_14 = TARGET_REQUIREMENT(CS_14)
+
+ IN_ING_14 = {ING_1}
+ IN_CONT_14 = CuttingBoardSurface
+ TOOL_14 = KnifeTool
+ CONT_14 = CuttingBoardSurface
+
+ THETA_14 = {
+ path_spacing_mm = 20
+ contact_depth_mm = 20
+ linear_speed_cm_s = 5
+ repetition_count = 30
+ }
+
+ A_14 = CS_14(
+ IN_ING_14,
+ IN_CONT_14,
+ THETA_14,
+ TOOL_14,
+ CONT_14
+ ) -> <OUT_ING_14, OUT_CONT_14>
+ }
+
+A_15 {
+ OPERATION_ID = "OP015"
+ CS_15 = CS001
+ CS_NAME_15 = "TransferToTarget"
+ TREQ_15 = TARGET_REQUIREMENT(CS_15)
+
+ IN_ING_15 = {OUT_ING_14}
+ IN_CONT_15 = OUT_CONT_14
+ TOOL_15 = RobotGripperTool
+ CONT_15 = MixingBowlContainer
+
+ THETA_15 = {
+ path_length_cm = 30
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_15 = CS_15(
+ IN_ING_15,
+ IN_CONT_15,
+ THETA_15,
+ TOOL_15,
+ CONT_15
+ ) -> <OUT_ING_15, OUT_CONT_15>
+ }
+
+A_16 {
+ OPERATION_ID = "OP016"
+ CS_16 = CS001
+ CS_NAME_16 = "TransferToTarget"
+ TREQ_16 = TARGET_REQUIREMENT(CS_16)
+
+ IN_ING_16 = {ING_5}
+ IN_CONT_16 = OUT_CONT_15
+ TOOL_16 = SpoonTool
+ CONT_16 = MixingBowlContainer
+
+ THETA_16 = {
+ payload_mass_g = 5
+ path_length_cm = 10
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_16 = CS_16(
+ IN_ING_16,
+ IN_CONT_16,
+ THETA_16,
+ TOOL_16,
+ CONT_16
+ ) -> <OUT_ING_16, OUT_CONT_16>
+ }
+
+A_17 {
+ OPERATION_ID = "OP017"
+ CS_17 = CS005
+ CS_NAME_17 = "AgitateContent"
+ TREQ_17 = TARGET_REQUIREMENT(CS_17)
+
+ IN_ING_17 = {OUT_ING_13, OUT_ING_15, OUT_ING_16}
+ IN_CONT_17 = MixingBowlContainer
+ TOOL_17 = SpoonTool
+ CONT_17 = MixingBowlContainer
+
+ THETA_17 = {
+ trajectory_type = circle
+ linear_speed_cm_s = 15
+ duration_s = 60
+ }
+
+ A_17 = CS_17(
+ IN_ING_17,
+ IN_CONT_17,
+ THETA_17,
+ TOOL_17,
+ CONT_17
+ ) -> <OUT_ING_17, OUT_CONT_17>
+ }
+
+A_18 {
+ OPERATION_ID = "OP018"
+ CS_18 = CS015
+ CS_NAME_18 = "WaitHold"
+ TREQ_18 = TARGET_REQUIREMENT(CS_18)
+
+ IN_ING_18 = {OUT_ING_17}
+ IN_CONT_18 = OUT_CONT_17
+ TOOL_18 = None
+ CONT_18 = MixingBowlContainer
+
+ THETA_18 = {
+ duration_s = 1800
+ ambient_temperature_C = 20
+ environment_type = room
+ }
+
+ A_18 = CS_18(
+ IN_ING_18,
+ IN_CONT_18,
+ THETA_18,
+ TOOL_18,
+ CONT_18
+ ) -> <OUT_ING_18, OUT_CONT_18>
+ }
+
+A_19 {
+ OPERATION_ID = "OP019"
+ CS_19 = CS007
+ CS_NAME_19 = "PeelSurface"
+ TREQ_19 = TARGET_REQUIREMENT(CS_19)
+
+ IN_ING_19 = {ING_9}
+ IN_CONT_19 = CuttingBoardSurface
+ TOOL_19 = KnifeTool
+ CONT_19 = CuttingBoardSurface
+
+ THETA_19 = {
+ contact_depth_mm = 1
+ linear_speed_cm_s = 3
+ path_length_cm = 10
+ }
+
+ A_19 = CS_19(
+ IN_ING_19,
+ IN_CONT_19,
+ THETA_19,
+ TOOL_19,
+ CONT_19
+ ) -> <OUT_ING_19, OUT_CONT_19>
+ }
+
+A_20 {
+ OPERATION_ID = "OP020"
+ CS_20 = CS006
+ CS_NAME_20 = "BladeCut"
+ TREQ_20 = TARGET_REQUIREMENT(CS_20)
+
+ IN_ING_20 = {OUT_ING_19}
+ IN_CONT_20 = OUT_CONT_19
+ TOOL_20 = KnifeTool
+ CONT_20 = CuttingBoardSurface
+
+ THETA_20 = {
+ path_spacing_mm = 3
+ contact_depth_mm = 5
+ linear_speed_cm_s = 5
+ repetition_count = 20
+ }
+
+ A_20 = CS_20(
+ IN_ING_20,
+ IN_CONT_20,
+ THETA_20,
+ TOOL_20,
+ CONT_20
+ ) -> <OUT_ING_20, OUT_CONT_20>
+ }
+
+A_21 {
+ OPERATION_ID = "OP021"
+ CS_21 = CS001
+ CS_NAME_21 = "TransferToTarget"
+ TREQ_21 = TARGET_REQUIREMENT(CS_21)
+
+ IN_ING_21 = {OUT_ING_20}
+ IN_CONT_21 = OUT_CONT_20
+ TOOL_21 = RobotGripperTool
+ CONT_21 = MixingBowlContainer
+
+ THETA_21 = {
+ path_length_cm = 20
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_21 = CS_21(
+ IN_ING_21,
+ IN_CONT_21,
+ THETA_21,
+ TOOL_21,
+ CONT_21
+ ) -> <OUT_ING_21, OUT_CONT_21>
+ }
+
+A_22 {
+ OPERATION_ID = "OP022"
+ CS_22 = CS006
+ CS_NAME_22 = "BladeCut"
+ TREQ_22 = TARGET_REQUIREMENT(CS_22)
+
+ IN_ING_22 = {ING_10}
+ IN_CONT_22 = CuttingBoardSurface
+ TOOL_22 = KnifeTool
+ CONT_22 = CuttingBoardSurface
+
+ THETA_22 = {
+ path_spacing_mm = 5
+ contact_depth_mm = 5
+ linear_speed_cm_s = 5
+ repetition_count = 10
+ }
+
+ A_22 = CS_22(
+ IN_ING_22,
+ IN_CONT_22,
+ THETA_22,
+ TOOL_22,
+ CONT_22
+ ) -> <OUT_ING_22, OUT_CONT_22>
+ }
+
+A_23 {
+ OPERATION_ID = "OP023"
+ CS_23 = CS001
+ CS_NAME_23 = "TransferToTarget"
+ TREQ_23 = TARGET_REQUIREMENT(CS_23)
+
+ IN_ING_23 = {OUT_ING_22}
+ IN_CONT_23 = OUT_CONT_22
+ TOOL_23 = RobotGripperTool
+ CONT_23 = MixingBowlContainer
+
+ THETA_23 = {
+ path_length_cm = 20
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_23 = CS_23(
+ IN_ING_23,
+ IN_CONT_23,
+ THETA_23,
+ TOOL_23,
+ CONT_23
+ ) -> <OUT_ING_23, OUT_CONT_23>
+ }
+
+A_24 {
+ OPERATION_ID = "OP024"
+ CS_24 = CS001
+ CS_NAME_24 = "TransferToTarget"
+ TREQ_24 = TARGET_REQUIREMENT(CS_24)
+
+ IN_ING_24 = {ING_11}
+ IN_CONT_24 = None
+ TOOL_24 = MeasuringTool
+ CONT_24 = MixingBowlContainer
+
+ THETA_24 = {
+ payload_volume_ml = 100
+ path_length_cm = 20
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_24 = CS_24(
+ IN_ING_24,
+ IN_CONT_24,
+ THETA_24,
+ TOOL_24,
+ CONT_24
+ ) -> <OUT_ING_24, OUT_CONT_24>
+ }
+
+A_25 {
+ OPERATION_ID = "OP025"
+ CS_25 = CS005
+ CS_NAME_25 = "AgitateContent"
+ TREQ_25 = TARGET_REQUIREMENT(CS_25)
+
+ IN_ING_25 = {OUT_ING_21, OUT_ING_23, OUT_ING_24}
+ IN_CONT_25 = MixingBowlContainer
+ TOOL_25 = SpoonTool
+ CONT_25 = MixingBowlContainer
+
+ THETA_25 = {
+ trajectory_type = circle
+ linear_speed_cm_s = 15
+ duration_s = 30
+ }
+
+ A_25 = CS_25(
+ IN_ING_25,
+ IN_CONT_25,
+ THETA_25,
+ TOOL_25,
+ CONT_25
+ ) -> <OUT_ING_25, OUT_CONT_25>
+ }
+
+A_26 {
+ OPERATION_ID = "OP026"
+ CS_26 = CS007
+ CS_NAME_26 = "PeelSurface"
+ TREQ_26 = TARGET_REQUIREMENT(CS_26)
+
+ IN_ING_26 = {OUT_ING_8}
+ IN_CONT_26 = CuttingBoardSurface
+ TOOL_26 = KnifeTool
+ CONT_26 = CuttingBoardSurface
+
+ THETA_26 = {
+ contact_depth_mm = 1
+ linear_speed_cm_s = 3
+ path_length_cm = 20
+ }
+
+ A_26 = CS_26(
+ IN_ING_26,
+ IN_CONT_26,
+ THETA_26,
+ TOOL_26,
+ CONT_26
+ ) -> <OUT_ING_26, OUT_CONT_26>
+ }
+
+A_27 {
+ OPERATION_ID = "OP027"
+ CS_27 = CS002
+ CS_NAME_27 = "RemoveFromTarget"
+ TREQ_27 = TARGET_REQUIREMENT(CS_27)
+
+ IN_ING_27 = {OUT_ING_26}
+ IN_CONT_27 = OUT_CONT_26
+ TOOL_27 = SpoonTool
+ CONT_27 = CuttingBoardSurface
+
+ THETA_27 = {
+ path_length_cm = 10
+ linear_speed_cm_s = 5
+ payload_mass_g = 50
+ }
+
+ A_27 = CS_27(
+ IN_ING_27,
+ IN_CONT_27,
+ THETA_27,
+ TOOL_27,
+ CONT_27
+ ) -> <OUT_ING_27, OUT_CONT_27>
+ }
+
+A_28 {
+ OPERATION_ID = "OP028"
+ CS_28 = CS006
+ CS_NAME_28 = "BladeCut"
+ TREQ_28 = TARGET_REQUIREMENT(CS_28)
+
+ IN_ING_28 = {OUT_ING_26}
+ IN_CONT_28 = OUT_CONT_26
+ TOOL_28 = KnifeTool
+ CONT_28 = CuttingBoardSurface
+
+ THETA_28 = {
+ path_spacing_mm = 10
+ contact_depth_mm = 10
+ linear_speed_cm_s = 5
+ repetition_count = 20
+ }
+
+ A_28 = CS_28(
+ IN_ING_28,
+ IN_CONT_28,
+ THETA_28,
+ TOOL_28,
+ CONT_28
+ ) -> <OUT_ING_28, OUT_CONT_28>
+ }
+
+A_29 {
+ OPERATION_ID = "OP029"
+ CS_29 = CS001
+ CS_NAME_29 = "TransferToTarget"
+ TREQ_29 = TARGET_REQUIREMENT(CS_29)
+
+ IN_ING_29 = {OUT_ING_25, OUT_ING_28}
+ IN_CONT_29 = OUT_CONT_28
+ TOOL_29 = RobotGripperTool
+ CONT_29 = MixingBowlContainer
+
+ THETA_29 = {
+ path_length_cm = 30
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_29 = CS_29(
+ IN_ING_29,
+ IN_CONT_29,
+ THETA_29,
+ TOOL_29,
+ CONT_29
+ ) -> <OUT_ING_29, OUT_CONT_29>
+ }
+
+A_30 {
+ OPERATION_ID = "OP030"
+ CS_30 = CS001
+ CS_NAME_30 = "TransferToTarget"
+ TREQ_30 = TARGET_REQUIREMENT(CS_30)
+
+ IN_ING_30 = {ING_6}
+ IN_CONT_30 = OUT_CONT_29
+ TOOL_30 = SpoonTool
+ CONT_30 = MixingBowlContainer
+
+ THETA_30 = {
+ payload_mass_g = 3
+ path_length_cm = 10
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_30 = CS_30(
+ IN_ING_30,
+ IN_CONT_30,
+ THETA_30,
+ TOOL_30,
+ CONT_30
+ ) -> <OUT_ING_30, OUT_CONT_30>
+ }
+
+A_31 {
+ OPERATION_ID = "OP031"
+ CS_31 = CS005
+ CS_NAME_31 = "AgitateContent"
+ TREQ_31 = TARGET_REQUIREMENT(CS_31)
+
+ IN_ING_31 = {OUT_ING_29, OUT_ING_30}
+ IN_CONT_31 = MixingBowlContainer
+ TOOL_31 = SpoonTool
+ CONT_31 = MixingBowlContainer
+
+ THETA_31 = {
+ trajectory_type = circle
+ linear_speed_cm_s = 15
+ duration_s = 45
+ }
+
+ A_31 = CS_31(
+ IN_ING_31,
+ IN_CONT_31,
+ THETA_31,
+ TOOL_31,
+ CONT_31
+ ) -> <OUT_ING_31, OUT_CONT_31>
+ }
+
+A_32 {
+ OPERATION_ID = "OP032"
+ CS_32 = CS015
+ CS_NAME_32 = "WaitHold"
+ TREQ_32 = TARGET_REQUIREMENT(CS_32)
+
+ IN_ING_32 = {OUT_ING_31}
+ IN_CONT_32 = OUT_CONT_31
+ TOOL_32 = None
+ CONT_32 = MixingBowlContainer
+
+ THETA_32 = {
+ duration_s = 1800
+ ambient_temperature_C = 4
+ environment_type = refrigerator
+ }
+
+ A_32 = CS_32(
+ IN_ING_32,
+ IN_CONT_32,
+ THETA_32,
+ TOOL_32,
+ CONT_32
+ ) -> <OUT_ING_32, OUT_CONT_32>
+ }
+
+A_33 {
+ OPERATION_ID = "OP033"
+ CS_33 = CS002
+ CS_NAME_33 = "RemoveFromTarget"
+ TREQ_33 = TARGET_REQUIREMENT(CS_33)
+
+ IN_ING_33 = {ING_1}
+ IN_CONT_33 = WorkspaceSurface
+ TOOL_33 = RobotGripperTool
+ CONT_33 = WorkspaceSurface
+
+ THETA_33 = {
+ path_length_cm = 10
+ linear_speed_cm_s = 5
+ }
+
+ A_33 = CS_33(
+ IN_ING_33,
+ IN_CONT_33,
+ THETA_33,
+ TOOL_33,
+ CONT_33
+ ) -> <OUT_ING_33, OUT_CONT_33>
+ }
+
+A_34 {
+ OPERATION_ID = "OP034"
+ CS_34 = CS001
+ CS_NAME_34 = "TransferToTarget"
+ TREQ_34 = TARGET_REQUIREMENT(CS_34)
+
+ IN_ING_34 = {OUT_ING_18}
+ IN_CONT_34 = WorkspaceSurface
+ TOOL_34 = RobotGripperTool
+ CONT_34 = WorkspaceSurface
+
+ THETA_34 = {
+ path_length_cm = 20
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_34 = CS_34(
+ IN_ING_34,
+ IN_CONT_34,
+ THETA_34,
+ TOOL_34,
+ CONT_34
+ ) -> <OUT_ING_34, OUT_CONT_34>
+ }
+
+A_35 {
+ OPERATION_ID = "OP035"
+ CS_35 = CS001
+ CS_NAME_35 = "TransferToTarget"
+ TREQ_35 = TARGET_REQUIREMENT(CS_35)
+
+ IN_ING_35 = {OUT_ING_32}
+ IN_CONT_35 = OUT_CONT_32
+ TOOL_35 = RobotGripperTool
+ CONT_35 = PlateContainer
+
+ THETA_35 = {
+ path_length_cm = 30
+ linear_speed_cm_s = 5
+ trajectory_type = line
+ }
+
+ A_35 = CS_35(
+ IN_ING_35,
+ IN_CONT_35,
+ THETA_35,
+ TOOL_35,
+ CONT_35
+ ) -> <OUT_ING_35, OUT_CONT_35>
+ }
+
+}

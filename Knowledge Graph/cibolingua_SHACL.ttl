@@ -1,0 +1,70 @@
+@prefix cibo: <http://example.org/cibolingua#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cibo:CookingSkillProfileShape
+    a sh:NodeShape ;
+    sh:targetClass cibo:CookingSkillProfile ;
+    sh:property [ sh:path cibo:HV_ALLOWED ; sh:minCount 1 ; sh:class cibo:HumanCookingVerb ] ;
+    sh:property [ sh:path cibo:TARGET_REQUIREMENT ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cibo:TargetRequirement ] ;
+    sh:property [ sh:path cibo:PHYS_ALLOWED ; sh:class cibo:PhysicalCategory ] ;
+    sh:property [ sh:path cibo:PARAM_SCHEMA ; sh:minCount 1 ; sh:class cibo:Parameter ] ;
+    sh:property [ sh:path cibo:TOOL_ALLOWED ; sh:minCount 1 ] ;
+    sh:property [ sh:path cibo:CONT_ALLOWED ; sh:minCount 1 ] ;
+    sh:property [ sh:path cibo:AFFECT_IP ; sh:class cibo:IngredientOutputProperty ] ;
+    sh:property [ sh:path cibo:hasInvariantExpression ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cibo:InvariantExpression ] ;
+    sh:property [ sh:path cibo:hasOutputRuleExpression ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cibo:OutputRuleExpression ] ;
+    sh:sparql [
+        sh:message "REQUIRED_PARAM must be a subset of PARAM_SCHEMA." ;
+        sh:select """
+            SELECT $this ?p WHERE {
+                $this cibo:REQUIRED_PARAM ?p .
+                FILTER NOT EXISTS { $this cibo:PARAM_SCHEMA ?p . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Every PARAM_SCHEMA parameter must have PARAM_DOMAIN." ;
+        sh:select """
+            SELECT $this ?p WHERE {
+                $this cibo:PARAM_SCHEMA ?p .
+                FILTER NOT EXISTS { ?p cibo:PARAM_DOMAIN ?domain . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "IngredientOnly requires CONT_ALLOWED to contain cibo:None for TARGET_VALIDATE satisfiability." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this cibo:TARGET_REQUIREMENT cibo:IngredientOnly .
+                FILTER NOT EXISTS { $this cibo:CONT_ALLOWED cibo:None . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "ContainerOnly and IngredientContainer require at least one non-None CONT_ALLOWED value." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this cibo:TARGET_REQUIREMENT ?target .
+                FILTER (?target IN (cibo:ContainerOnly, cibo:IngredientContainer))
+                FILTER NOT EXISTS {
+                    $this cibo:CONT_ALLOWED ?c .
+                    FILTER (?c != cibo:None)
+                }
+            }
+        """ ;
+    ] .
+
+cibo:OutputRuleExpressionShape
+    a sh:NodeShape ;
+    sh:targetClass cibo:OutputRuleExpression ;
+    sh:property [ sh:path cibo:belongsToSkill ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cibo:CookingSkillProfile ] ;
+    sh:property [ sh:path cibo:hasPropertyAssignment ; sh:minCount 1 ; sh:class cibo:PropertyAssignment ] .
+
+cibo:InvariantExpressionShape
+    a sh:NodeShape ;
+    sh:targetClass cibo:InvariantExpression ;
+    sh:property [ sh:path cibo:belongsToSkill ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cibo:CookingSkillProfile ] ;
+    sh:property [ sh:path cibo:hasConstraintAtom ; sh:minCount 1 ; sh:class cibo:ConstraintAtom ] .

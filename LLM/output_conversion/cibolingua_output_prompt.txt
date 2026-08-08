@@ -1,0 +1,199 @@
+You are generating the final fine-tune output for CiboLingua.
+
+Task:
+Convert the given DNA-style operation annotations into one strict CIBOLINGUA_EXECUTION_PLAN.
+
+Output requirements:
+1. Output ONLY the final CIBOLINGUA_EXECUTION_PLAN block.
+2. Do not output CSV.
+3. Do not output markdown.
+4. Do not output explanations.
+5. Do not add extra sections.
+6. Do not add extra fields.
+7. Do not change the field names.
+8. Do not change the text structure.
+9. Do not add validation reports or comments.
+10. The output must be a single CIBOLINGUA_EXECUTION_PLAN block.
+
+The output must strictly follow this format:
+
+CIBOLINGUA_EXECUTION_PLAN {
+  PLAN_ID = "${RECIPE_ID}"
+  RECIPE_ID = "${RECIPE_ID}"
+  LANGUAGE = "${LANGUAGE}"
+
+  INGREDIENTS = {
+    ING_1 = <slot=1, name="...", quantity=..., unit="...", physical_form=...>
+    ING_2 = <slot=2, name="...", quantity=..., unit="...", physical_form=...>
+  }
+
+  RESOURCES = {
+    TOOL = {
+      RobotGripperTool
+      SpoonTool
+      None
+    }
+
+    CONTAINER = {
+      WorkspaceSurface
+      MixingBowlContainer
+    }
+  }
+
+  EP = <A_1, A_2, ..., A_N>
+
+  A_1 {
+ OPERATION_ID = "${OPERATION_ID}"
+ CS_1 = ${CS_ID}
+ CS_NAME_1 = "${COOKING_SKILL_PROFILE_NAME}"
+ TREQ_1 = TARGET_REQUIREMENT(CS_1)
+
+ IN_ING_1 = {${INPUT_INGREDIENTS}}
+ IN_CONT_1 = ${INPUT_CONTAINER_OR_None}
+ TOOL_1 = ${TOOL_CLASS_OR_None}
+ CONT_1 = ${CONTAINER_CLASS_OR_None}
+
+ THETA_1 = {
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ }
+
+ A_1 = CS_1(
+ IN_ING_1,
+ IN_CONT_1,
+ THETA_1,
+ TOOL_1,
+ CONT_1
+ ) -> <OUT_ING_1, OUT_CONT_1>
+ }
+
+A_2 {
+ OPERATION_ID = "${OPERATION_ID}"
+ CS_2 = ${CS_ID}
+ CS_NAME_2 = "${COOKING_SKILL_PROFILE_NAME}"
+ TREQ_2 = TARGET_REQUIREMENT(CS_2)
+
+ IN_ING_2 = {${INPUT_INGREDIENTS_OR_PREVIOUS_OUTPUT}}
+ IN_CONT_2 = ${INPUT_CONTAINER_OR_PREVIOUS_OUTPUT}
+ TOOL_2 = ${TOOL_CLASS_OR_None}
+ CONT_2 = ${CONTAINER_CLASS_OR_None}
+
+ THETA_2 = {
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ }
+
+ A_2 = CS_2(
+ IN_ING_2,
+ IN_CONT_2,
+ THETA_2,
+ TOOL_2,
+ CONT_2
+ ) -> <OUT_ING_2, OUT_CONT_2>
+ }
+}
+
+Expansion rules:
+1. Replace ${RECIPE_ID} with "R2016072517".
+2. Replace ${LANGUAGE} with "French".
+3. Generate A_1, A_2, A_3, ... in the exact operation order.
+4. The number of A_J blocks must be exactly 35.
+5. EP must list all actions in order: <A_1, A_2, ..., A_35>.
+6. For each action, use the exact corresponding OPERATION_ID.
+7. CS_J must be selected only from CS001 to CS019 in the algebra catalog.
+8. CS_NAME_J must exactly match the selected CS_ID.
+9. TREQ_J must always be written as TARGET_REQUIREMENT(CS_J).
+10. TOOL_J must use only ToolClass IDs from the algebra catalog, or None.
+11. CONT_J must use only ContainerClass IDs from the algebra catalog, or None.
+12. THETA_J must use only parameters allowed by PARAM_SCHEMA(CS_J).
+13. THETA_J must include all REQUIRED_PARAM(CS_J).
+14. Do not invent new parameters.
+15. Do not use natural-language tool names in TOOL_J.
+16. Do not use natural-language container names in CONT_J.
+17. Use ING_1, ING_2, ... in IN_ING_J.
+18. Use OUT_ING_J and OUT_CONT_J exactly in the function return.
+19. INGREDIENTS must include all recipe ingredients in order.
+20. RESOURCES TOOL is a merged resource-type set: list each distinct TOOL_J value used by the action blocks exactly once, in first-use order.
+21. RESOURCES CONTAINER is a merged resource-type set: list each distinct CONT_J value used by the action blocks exactly once, in first-use order.
+22. In RESOURCES, write only bare class IDs such as KnifeTool, SpoonTool, MixingBowlContainer, or None.
+23. Never write TOOL_1 = ..., TOOL_2 = ..., CONT_1 = ..., or CONT_2 = ... inside RESOURCES.
+24. Do not repeat a tool or container class inside RESOURCES.
+25. Action blocks must still retain their required TOOL_J and CONT_J fields.
+
+Allowed CookingSkillProfile algebra catalog:
+CS001 TransferToTarget: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={linear_speed_cm_s, path_length_cm, trajectory_type}; PARAM_SCHEMA={linear_speed_cm_s, outlet_diameter_mm, path_length_cm, payload_mass_g, payload_volume_ml, trajectory_type}; TOOL_ALLOWED={LadleTool, MeasuringTool, RobotGripperTool, SpoonTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, BlenderJarContainer, CuttingBoardSurface, FryerContainer, MixingBowlContainer, None, OvenChamberContainer, PanContainer, PlateContainer, PotContainer, SaucepanContainer, SteamerContainer, StrainerContainer, WorkspaceSurface}
+CS002 RemoveFromTarget: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={linear_speed_cm_s, path_length_cm}; PARAM_SCHEMA={contact_force_N, linear_speed_cm_s, path_length_cm, payload_mass_g, payload_volume_ml}; TOOL_ALLOWED={LadleTool, RobotGripperTool, SpoonTool, StrainerTool, TongsTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, BlenderJarContainer, CuttingBoardSurface, FryerContainer, MixingBowlContainer, None, OvenChamberContainer, PanContainer, PlateContainer, PotContainer, SaucepanContainer, SteamerContainer, StrainerContainer, WorkspaceSurface}
+CS003 HeatContainer: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={duration_s, heat_transfer_mode, target_temperature_C}; PARAM_SCHEMA={duration_s, heat_transfer_mode, lid_gap_cm, ramp_rate_C_per_min, target_temperature_C}; TOOL_ALLOWED={None, RobotGripperTool, SpatulaTool, ThermometerTool, TongsTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, FryerContainer, OvenChamberContainer, PanContainer, PotContainer, SaucepanContainer, SteamerContainer}
+CS004 CoolOrRest: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={control_mode, duration_s}; PARAM_SCHEMA={airflow_speed_cm_s, ambient_temperature_C, control_mode, duration_s, environment_type, lid_gap_cm, target_temperature_C}; TOOL_ALLOWED={None, RobotGripperTool, ThermometerTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, BlenderJarContainer, CuttingBoardSurface, FryerContainer, MixingBowlContainer, None, OvenChamberContainer, PanContainer, PlateContainer, PotContainer, SaucepanContainer, SteamerContainer, StrainerContainer, WorkspaceSurface}
+CS005 AgitateContent: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={duration_s, linear_speed_cm_s, trajectory_type}; PARAM_SCHEMA={duration_s, linear_speed_cm_s, path_length_cm, repetition_count, trajectory_type}; TOOL_ALLOWED={BlenderTool, MixerTool, SpatulaTool, SpoonTool, WhiskTool}; CONT_ALLOWED={BlenderJarContainer, MixingBowlContainer, PotContainer, SaucepanContainer}
+CS006 BladeCut: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={contact_depth_mm, linear_speed_cm_s, path_spacing_mm, repetition_count}; PARAM_SCHEMA={approach_angle_deg, contact_depth_mm, contact_force_N, linear_speed_cm_s, path_spacing_mm, repetition_count}; TOOL_ALLOWED={KnifeTool}; CONT_ALLOWED={CuttingBoardSurface, WorkspaceSurface}
+CS007 PeelSurface: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={contact_depth_mm, linear_speed_cm_s, path_length_cm}; PARAM_SCHEMA={contact_depth_mm, contact_force_N, linear_speed_cm_s, path_length_cm}; TOOL_ALLOWED={KnifeTool, PeelerTool}; CONT_ALLOWED={CuttingBoardSurface, WorkspaceSurface}
+CS008 AbradeGrate: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={duration_s, linear_speed_cm_s, outlet_diameter_mm}; PARAM_SCHEMA={contact_force_N, duration_s, linear_speed_cm_s, outlet_diameter_mm}; TOOL_ALLOWED={GraterTool}; CONT_ALLOWED={MixingBowlContainer, WorkspaceSurface}
+CS009 CompressCrush: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={contact_depth_mm, contact_force_N, repetition_count}; PARAM_SCHEMA={contact_depth_mm, contact_force_N, duration_s, repetition_count}; TOOL_ALLOWED={CrusherTool, MasherTool, SpoonTool}; CONT_ALLOWED={MixingBowlContainer, WorkspaceSurface}
+CS010 KneadDeform: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={contact_force_N, duration_s, path_length_cm, repetition_count}; PARAM_SCHEMA={contact_force_N, duration_s, path_length_cm, repetition_count}; TOOL_ALLOWED={MixerTool, RobotGripperTool}; CONT_ALLOWED={MixingBowlContainer, WorkspaceSurface}
+CS011 ShapeFlattenRoll: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={contact_depth_mm, contact_force_N, linear_speed_cm_s, path_length_cm}; PARAM_SCHEMA={contact_depth_mm, contact_force_N, linear_speed_cm_s, path_length_cm}; TOOL_ALLOWED={RobotGripperTool, RollingPinTool}; CONT_ALLOWED={CuttingBoardSurface, WorkspaceSurface}
+CS012 SeparateLiquidSolid: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={approach_angle_deg, duration_s, outlet_diameter_mm}; PARAM_SCHEMA={approach_angle_deg, duration_s, outlet_diameter_mm, repetition_count}; TOOL_ALLOWED={LadleTool, StrainerTool}; CONT_ALLOWED={MixingBowlContainer, PotContainer, SaucepanContainer, StrainerContainer}
+CS013 RinseWash: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={duration_s, linear_speed_cm_s, payload_volume_ml}; PARAM_SCHEMA={duration_s, linear_speed_cm_s, payload_volume_ml}; TOOL_ALLOWED={RobotGripperTool, StrainerTool}; CONT_ALLOWED={MixingBowlContainer, StrainerContainer, WorkspaceSurface}
+CS014 CoverContain: TARGET_REQUIREMENT=ContainerOnly; REQUIRED_PARAM={lid_gap_cm, linear_speed_cm_s, path_length_cm}; PARAM_SCHEMA={contact_force_N, lid_gap_cm, linear_speed_cm_s, path_length_cm}; TOOL_ALLOWED={RobotGripperTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, BlenderJarContainer, CuttingBoardSurface, FryerContainer, MixingBowlContainer, None, OvenChamberContainer, PanContainer, PlateContainer, PotContainer, SaucepanContainer, SteamerContainer, StrainerContainer, WorkspaceSurface}
+CS015 WaitHold: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={ambient_temperature_C, duration_s, environment_type}; PARAM_SCHEMA={airflow_speed_cm_s, ambient_temperature_C, duration_s, environment_type, lid_gap_cm}; TOOL_ALLOWED={None, ThermometerTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, BlenderJarContainer, CuttingBoardSurface, FryerContainer, MixingBowlContainer, None, OvenChamberContainer, PanContainer, PlateContainer, PotContainer, SaucepanContainer, SteamerContainer, StrainerContainer, WorkspaceSurface}
+CS016 SenseCheck: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={lower_bound, target_property, upper_bound}; PARAM_SCHEMA={lower_bound, target_property, upper_bound}; TOOL_ALLOWED={MeasuringTool, None, ThermometerTool}; CONT_ALLOWED={BakingDishContainer, BakingTrayContainer, BlenderJarContainer, CuttingBoardSurface, FryerContainer, MixingBowlContainer, None, OvenChamberContainer, PanContainer, PlateContainer, PotContainer, SaucepanContainer, SteamerContainer, StrainerContainer, WorkspaceSurface}
+CS017 FractureOpen: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={approach_angle_deg, contact_depth_mm, contact_force_N, linear_speed_cm_s}; PARAM_SCHEMA={approach_angle_deg, contact_depth_mm, contact_force_N, linear_speed_cm_s}; TOOL_ALLOWED={CrusherTool, KnifeTool, RobotGripperTool}; CONT_ALLOWED={MixingBowlContainer, WorkspaceSurface}
+CS018 SurfaceSpreadBrush: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={linear_speed_cm_s, path_length_cm, payload_volume_ml}; PARAM_SCHEMA={contact_depth_mm, linear_speed_cm_s, path_length_cm, payload_volume_ml}; TOOL_ALLOWED={BrushTool, SpatulaTool, SpoonTool}; CONT_ALLOWED={BakingTrayContainer, MixingBowlContainer, PlateContainer, WorkspaceSurface}
+CS019 DispenseExtrude: TARGET_REQUIREMENT=IngredientContainer; REQUIRED_PARAM={duration_s, linear_speed_cm_s, outlet_diameter_mm, payload_volume_ml}; PARAM_SCHEMA={duration_s, linear_speed_cm_s, outlet_diameter_mm, payload_volume_ml, trajectory_type}; TOOL_ALLOWED={LadleTool, MeasuringTool, SpoonTool}; CONT_ALLOWED={BakingTrayContainer, MixingBowlContainer, PlateContainer, WorkspaceSurface}
+
+Recipe:
+RECIPE_ID = R2016072517
+RECIPE_NAME = Brochettes de poulet mariné au paprika
+LANGUAGE = French
+
+Ingredients:
+ING_1 = <slot=1, name="blanc de poulet", quantity=600, unit="g">
+ING_2 = <slot=2, name="paprika", quantity=1, unit="cuillère à soupe">
+ING_3 = <slot=3, name="ail", quantity=2, unit="gousse">
+ING_4 = <slot=4, name="huile d'olive", quantity=2, unit="cuillère à soupe">
+ING_5 = <slot=5, name="sel", quantity=NULL, unit="NULL">
+ING_6 = <slot=6, name="poivre", quantity=NULL, unit="NULL">
+ING_7 = <slot=7, name="poivron jaune", quantity=2, unit="unité">
+ING_8 = <slot=8, name="poivron rouge", quantity=2, unit="unité">
+ING_9 = <slot=9, name="ail", quantity=4, unit="gousse">
+ING_10 = <slot=10, name="anchoix", quantity=6, unit="filet">
+ING_11 = <slot=11, name="huile d'olive", quantity=1, unit="dl">
+
+Operations:
+OP001 | verb=Essuyer | phrase=Essuyer les poivrons | target_ing={ING_7, ING_8} | object=poivrons | tool=NULL | modifier=NULL | result_state=essuyés | unlisted_ingredients=NULL
+OP002 | verb=Poser | phrase=les poser sous le gril d’un four ou d’un barbecue | target_ing={ING_7, ING_8} | object=poivrons | tool=gril du four ou barbecue | modifier=sous le gril | result_state=placés sous le gril | unlisted_ingredients=NULL
+OP003 | verb=Laisser griller | phrase=laisser griller 15 à 20 minutes environ | target_ing={ING_7, ING_8} | object=poivrons | tool=gril du four ou barbecue | modifier=15 à 20 minutes environ | result_state=grillés | unlisted_ingredients=NULL
+OP004 | verb=Tourner | phrase=en les tournant souvent | target_ing={ING_7, ING_8} | object=poivrons | tool=NULL | modifier=souvent | result_state=uniformément grillés | unlisted_ingredients=NULL
+OP005 | verb=Noircir | phrase=jusqu’à ce que la peau noircisse légèrement | target_ing={ING_7, ING_8} | object=peau des poivrons | tool=gril du four ou barbecue | modifier=légèrement | result_state=peau légèrement noircie | unlisted_ingredients=NULL
+OP006 | verb=Mettre | phrase=les mettre dans un saladier | target_ing={ING_7, ING_8} | object=poivrons grillés | tool=NULL | modifier=dans un saladier | result_state=placés dans un saladier | unlisted_ingredients=NULL
+OP007 | verb=Couvrir | phrase=couvrir | target_ing={ING_7, ING_8} | object=saladier contenant les poivrons | tool=NULL | modifier=NULL | result_state=couvert | unlisted_ingredients=NULL
+OP008 | verb=Laisser refroidir | phrase=laisser refroidir | target_ing={ING_7, ING_8} | object=poivrons grillés | tool=NULL | modifier=NULL | result_state=refroidis | unlisted_ingredients=NULL
+OP009 | verb=Verser | phrase=Verser l’huile dans un saladier | target_ing={ING_4} | object=huile d'olive | tool=NULL | modifier=dans un saladier | result_state=huile versée | unlisted_ingredients=NULL
+OP010 | verb=Ajouter | phrase=ajouter le paprika | target_ing={ING_2} | object=paprika | tool=NULL | modifier=dans le saladier | result_state=paprika ajouté | unlisted_ingredients=NULL
+OP011 | verb=Passer | phrase=les deux gousses d’ail passées au presse-ail | target_ing={ING_3} | object=deux gousses d’ail | tool=presse-ail | modifier=NULL | result_state=ail pressé | unlisted_ingredients=NULL
+OP012 | verb=Ajouter | phrase=ajouter les deux gousses d’ail passées au presse-ail | target_ing={ING_3} | object=ail pressé | tool=NULL | modifier=dans le saladier | result_state=ail ajouté | unlisted_ingredients=NULL
+OP013 | verb=Mélanger | phrase=mélanger | target_ing={ING_2, ING_3, ING_4} | object=huile, paprika et ail | tool=NULL | modifier=dans le saladier | result_state=mélange homogène | unlisted_ingredients=NULL
+OP014 | verb=Couper | phrase=couper les blancs de poulet en cubes de 2 cm | target_ing={ING_1} | object=blancs de poulet | tool=couteau | modifier=en cubes de 2 cm | result_state=coupés en cubes | unlisted_ingredients=NULL
+OP015 | verb=Mettre | phrase=les mettre dans le saladier | target_ing={ING_1} | object=cubes de poulet | tool=NULL | modifier=dans le saladier | result_state=poulet placé dans la marinade | unlisted_ingredients=NULL
+OP016 | verb=Saler | phrase=saler | target_ing={ING_1, ING_5} | object=poulet | tool=NULL | modifier=NULL | result_state=salé | unlisted_ingredients=NULL
+OP017 | verb=Mélanger | phrase=mélanger | target_ing={ING_1, ING_2, ING_3, ING_4, ING_5} | object=poulet et marinade | tool=NULL | modifier=dans le saladier | result_state=poulet enrobé | unlisted_ingredients=NULL
+OP018 | verb=Laisser mariner | phrase=laisser mariner 1/2 heure | target_ing={ING_1, ING_2, ING_3, ING_4, ING_5} | object=poulet enrobé de marinade | tool=NULL | modifier=1/2 heure | result_state=mariné | unlisted_ingredients=NULL
+OP019 | verb=Peler | phrase=peler les quatre gousses d’ail | target_ing={ING_9} | object=quatre gousses d’ail | tool=NULL | modifier=NULL | result_state=pelées | unlisted_ingredients=NULL
+OP020 | verb=Couper | phrase=les couper en fines lamelles | target_ing={ING_9} | object=gousses d’ail pelées | tool=couteau | modifier=en fines lamelles | result_state=ail coupé en lamelles | unlisted_ingredients=NULL
+OP021 | verb=Mettre | phrase=les mettre dans une terrine | target_ing={ING_9} | object=lamelles d’ail | tool=NULL | modifier=dans une terrine | result_state=ail placé dans une terrine | unlisted_ingredients=NULL
+OP022 | verb=Couper | phrase=les filets d’anchois coupés en petits morceaux | target_ing={ING_10} | object=filets d’anchois | tool=couteau | modifier=en petits morceaux | result_state=anchois coupés | unlisted_ingredients=NULL
+OP023 | verb=Ajouter | phrase=ajouter les filets d’anchois coupés en petits morceaux | target_ing={ING_10} | object=morceaux d’anchois | tool=NULL | modifier=dans la terrine | result_state=anchois ajoutés | unlisted_ingredients=NULL
+OP024 | verb=Verser | phrase=verser l’huile | target_ing={ING_11} | object=huile d'olive | tool=NULL | modifier=dans la terrine | result_state=huile versée | unlisted_ingredients=NULL
+OP025 | verb=Mélanger | phrase=mélanger | target_ing={ING_9, ING_10, ING_11} | object=ail, anchois et huile | tool=NULL | modifier=dans la terrine | result_state=mélangé | unlisted_ingredients=NULL
+OP026 | verb=Peler | phrase=Peler les poivrons grillés | target_ing={ING_7, ING_8} | object=poivrons grillés | tool=NULL | modifier=NULL | result_state=pelés | unlisted_ingredients=NULL
+OP027 | verb=Éliminer | phrase=éliminer les pédoncules et les graines | target_ing={ING_7, ING_8} | object=pédoncules et graines des poivrons | tool=NULL | modifier=NULL | result_state=pédoncules et graines éliminés | unlisted_ingredients=NULL
+OP028 | verb=Couper | phrase=couper la pulpe en lamelles de 1 cm | target_ing={ING_7, ING_8} | object=pulpe des poivrons | tool=couteau | modifier=en lamelles de 1 cm | result_state=poivrons coupés en lamelles | unlisted_ingredients=NULL
+OP029 | verb=Mettre | phrase=les mettre dans la terrine contenant l’ail et les anchois | target_ing={ING_7, ING_8, ING_9, ING_10, ING_11} | object=lamelles de poivrons | tool=NULL | modifier=dans la terrine contenant l’ail et les anchois | result_state=poivrons ajoutés à la terrine | unlisted_ingredients=NULL
+OP030 | verb=Poivrer | phrase=poivrer | target_ing={ING_6, ING_7, ING_8, ING_9, ING_10, ING_11} | object=contenu de la terrine | tool=NULL | modifier=NULL | result_state=poivré | unlisted_ingredients=NULL
+OP031 | verb=Mélanger | phrase=mélanger | target_ing={ING_6, ING_7, ING_8, ING_9, ING_10, ING_11} | object=poivrons, ail, anchois, huile et poivre | tool=NULL | modifier=dans la terrine | result_state=mélangé | unlisted_ingredients=NULL
+OP032 | verb=Réserver | phrase=réserver au frais | target_ing={ING_6, ING_7, ING_8, ING_9, ING_10, ING_11} | object=préparation de poivrons | tool=NULL | modifier=au frais | result_state=réservé au frais | unlisted_ingredients=NULL
+OP033 | verb=Effeuiller | phrase=Effeuiller les brins de romarin en laissant les feuilles du sommet | target_ing={} | object=brins de romarin | tool=NULL | modifier=en laissant les feuilles du sommet | result_state=romarin effeuillé | unlisted_ingredients=brins de romarin
+OP034 | verb=Enfiler | phrase=enfiler les brochettes chaudes | target_ing={ING_1} | object=morceaux de poulet marinés | tool=brins de romarin | modifier=sur les brins de romarin | result_state=brochettes formées | unlisted_ingredients=brins de romarin
+OP035 | verb=Accompagner | phrase=accompagnées des poivrons froids | target_ing={ING_7, ING_8} | object=brochettes chaudes | tool=NULL | modifier=avec les poivrons froids | result_state=brochettes accompagnées de poivrons | unlisted_ingredients=NULL
+
+Now output only the final CIBOLINGUA_EXECUTION_PLAN:

@@ -1,0 +1,119 @@
+You are generating the final fine-tune output for CiboLingua.
+
+Task:
+Convert the given DNA-style operation annotations into one strict CIBOLINGUA_EXECUTION_PLAN.
+
+Output requirements:
+1. Output ONLY the final CIBOLINGUA_EXECUTION_PLAN block.
+2. Do not output CSV.
+3. Do not output markdown.
+4. Do not output explanations.
+5. Do not add extra sections.
+6. Do not add extra fields.
+7. Do not change the field names.
+8. Do not change the text structure.
+9. Do not add validation reports or comments.
+10. The output must be a single CIBOLINGUA_EXECUTION_PLAN block.
+
+The output must strictly follow this format:
+
+CIBOLINGUA_EXECUTION_PLAN {
+  PLAN_ID = "${RECIPE_ID}"
+  RECIPE_ID = "${RECIPE_ID}"
+  LANGUAGE = "${LANGUAGE}"
+
+  INGREDIENTS = {
+    ING_1 = <slot=1, name="...", quantity=..., unit="...", physical_form=...>
+    ING_2 = <slot=2, name="...", quantity=..., unit="...", physical_form=...>
+  }
+
+  RESOURCES = {
+    TOOL = {
+      RobotGripperTool
+      SpoonTool
+      None
+    }
+
+    CONTAINER = {
+      WorkspaceSurface
+      MixingBowlContainer
+    }
+  }
+
+  EP = <A_1, A_2, ..., A_N>
+
+  A_1 {
+ OPERATION_ID = "${OPERATION_ID}"
+ CS_1 = ${CS_ID}
+ CS_NAME_1 = "${COOKING_SKILL_PROFILE_NAME}"
+ TREQ_1 = TARGET_REQUIREMENT(CS_1)
+
+ IN_ING_1 = {${INPUT_INGREDIENTS}}
+ IN_CONT_1 = ${INPUT_CONTAINER_OR_None}
+ TOOL_1 = ${TOOL_CLASS_OR_None}
+ CONT_1 = ${CONTAINER_CLASS_OR_None}
+
+ THETA_1 = {
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ }
+
+ A_1 = CS_1(
+ IN_ING_1,
+ IN_CONT_1,
+ THETA_1,
+ TOOL_1,
+ CONT_1
+ ) -> <OUT_ING_1, OUT_CONT_1>
+ }
+
+A_2 {
+ OPERATION_ID = "${OPERATION_ID}"
+ CS_2 = ${CS_ID}
+ CS_NAME_2 = "${COOKING_SKILL_PROFILE_NAME}"
+ TREQ_2 = TARGET_REQUIREMENT(CS_2)
+
+ IN_ING_2 = {${INPUT_INGREDIENTS_OR_PREVIOUS_OUTPUT}}
+ IN_CONT_2 = ${INPUT_CONTAINER_OR_PREVIOUS_OUTPUT}
+ TOOL_2 = ${TOOL_CLASS_OR_None}
+ CONT_2 = ${CONTAINER_CLASS_OR_None}
+
+ THETA_2 = {
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ ${PARAM_NAME} = ${PARAM_VALUE}
+ }
+
+ A_2 = CS_2(
+ IN_ING_2,
+ IN_CONT_2,
+ THETA_2,
+ TOOL_2,
+ CONT_2
+ ) -> <OUT_ING_2, OUT_CONT_2>
+ }
+}
+
+Expansion rules:
+1. Generate A_1, A_2, A_3, ... in the exact operation order.
+2. The number of A_J blocks must equal the number of OPERATION entries.
+3. EP must list all actions in order: <A_1, A_2, ..., A_N>.
+4. CS_J must be selected only from CS001 to CS019 in the algebra catalog.
+5. CS_NAME_J must match the selected CS_ID.
+6. TREQ_J must always be written as TARGET_REQUIREMENT(CS_J).
+7. TOOL_J must use only ToolClass IDs from the algebra catalog, or None.
+8. CONT_J must use only ContainerClass IDs from the algebra catalog, or None.
+9. THETA_J must use only parameters allowed by PARAM_SCHEMA(CS_J).
+10. THETA_J must include all REQUIRED_PARAM(CS_J).
+11. Do not invent new parameters.
+12. Do not use natural-language tool names in TOOL_J.
+13. Do not use natural-language container names in CONT_J.
+14. Use ING_1, ING_2, ... in IN_ING_J.
+15. Use OUT_ING_J and OUT_CONT_J exactly in the function return.
+16. RESOURCES TOOL must list each distinct action-level TOOL_J value exactly once, in first-use order.
+17. RESOURCES CONTAINER must list each distinct action-level CONT_J value exactly once, in first-use order.
+18. Inside RESOURCES, write bare class IDs only; do not use assignment syntax.
+19. Never write TOOL_1 = ..., TOOL_2 = ..., CONT_1 = ..., or CONT_2 = ... inside RESOURCES.
+20. Do not repeat identical tool or container classes inside RESOURCES.
+21. Include None once in RESOURCES TOOL or CONTAINER only when None is used by at least one action.
+22. Action blocks must still retain their TOOL_J and CONT_J fields.
+23. Output only the CIBOLINGUA_EXECUTION_PLAN block.

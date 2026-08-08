@@ -1,0 +1,46 @@
+You are annotating recipe steps into CiboLingua DNA-style operation table.
+
+Given:
+1. recipe_id
+2. ingredient table with ingredient IDs
+3. ordered recipe steps
+
+Extract all cooking operations from each step.
+
+Output only a table with the following columns:
+recipe_id, step_id, operation_id, rank, verb, phrase, target_ids, object, tool, modifier, result_state, unlisted_ingredients
+
+Rules:
+- Do not output CS_ID.
+- Do not output CS_NAME.
+- Do not output CookingSkillProfile.
+- Do not infer THETA.
+- Split multiple actions in one step into multiple operations.
+- Preserve operation order using rank.
+- Use ingredient IDs from the ingredient table in target_ids.
+- If the target is not listed in the ingredient table, put it in unlisted_ingredients.
+- Use NULL for missing values.
+- Keep natural language values with spaces, not underscores.
+- Output table only, no explanation.
+
+RECIPE_ID:
+R2016072517
+
+INGREDIENTS:
+I001 blanc de poulet
+I002 paprika
+I003 ail
+I004 huile d'olive
+I005 sel
+I006 poivre
+I007 poivron jaune
+I008 poivron rouge
+I009 ail
+I010 anchoix
+I011 huile d'olive
+
+STEPS:
+S001 Préparation des poivrons. Essuyer les poivrons, les poser sous le gril d’un four ou d’un barbecue, laisser griller 15 à 20 minutes environ en les tournant souvent, jusqu’à ce que la peau noircisse légèrement ; les mettre dans un saladier, couvrir et laisser refroidir.
+S002 Préparation des blancs de poulet. Verser l’huile dans un saladier, ajouter le paprika, les deux gousses d’ail passées au presse-ail, et mélanger ; couper les blancs de poulet en cubes de 2 cm, les mettre dans le saladier, saler, mélanger et laisser mariner 1/2 heure.
+S003 Préparation des poivrons. Pendant ce temps, peler les quatre gousses d’ail, les couper en fines lamelles, les mettre dans une terrine, ajouter les filets d’anchois coupés en petits morceaux, verser l’huile et mélanger. Peler les poivrons grillés, éliminer les pédoncules et les graines, couper la pulpe en lamelles de 1 cm, les mettre dans la terrine contenant l’ail et les anchois, poivrer, mélanger et réserver au frais.
+S004 Préparation des brochettes.Effeuiller les brins de romarin en laissant les feuilles du sommet, enfiler les brochettes chaudes, accompagnées des poivrons froids.

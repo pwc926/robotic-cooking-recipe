@@ -1,0 +1,32 @@
+# Python
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Hugging Face and experiment caches
+**/.cache/
+**/hf_cache/
+
+# Runtime logs and resumable checkpoints
+**/logs/
+**/checkpoint-*/
+**/optimizer.pt
+**/scheduler.pt
+**/rng_state.pth
+**/training_args.bin
+
+# Duplicate/debug bundles from the original working archive
+LLM/SFT+Test/qwen3_recipe/qwen3_recipe/
+LLM/SFT+Test/qwen3_recipe_debug.tar.gz
+
+# Locally generated files
+LLM/output_conversion/cibolingua_final_output_prompt.txt
+LLM/SFT+Test/qwen3_recipe/test_results/predictions.jsonl
